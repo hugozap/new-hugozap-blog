@@ -9,8 +9,13 @@ eleventyNavigation:
 
 ## Recent projects
 
-- [Diagram Codes Web Editor](https://diagram.codes)
-- [Diagram Codes Studio for Mac and Windows](https://studio.diagram.codes)
-- [React SVGMT](https://github.com/hugozap/react-svgmt)
-- [React Rotary Knob Control](https://github.com/hugozap/react-rotary-knob)
+- Diagram Codes Studio (Desktop)
+  - Documentation: https://hugozap.github.io/diagram-codes-desktop-app/
+  - Binaries (Mac/Win): https://github.com/hugozap/diagram-codes-desktop-app/releases/tag/v1.0.40
 
+
+- [React SVGMT](https://github.com/hugozap/react-svgmt)
+   A React library for SVG loading and manipulation
+
+- [React Rotary Knob Control](https://github.com/hugozap/react-rotary-knob)
+  A React component for nice rotary knobs
