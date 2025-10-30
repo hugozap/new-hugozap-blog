@@ -7,12 +7,10 @@ eleventyNavigation:
   order: 4
 ---
 
-Hi, I'm Hugo.
+Hi, I'm Hugo. Here you'll find some of the tools I've created and articles about technology explorations and other stuff.
+My current favorite tools for programming and creating tools are Rust, WASM, Golang. 
 
-I'm a Software Engineer living in Bogotá.
-I enjoy creating digital tools, learning about Japanese culture and experimenting with new technologies.
-
-You can find me on twitter: [@hugozap](https://twitter.com/hugozap)
+If you want to contact me, you can send me a message in LinkedIn https://www.linkedin.com/in/hugozap/
 
 
 
