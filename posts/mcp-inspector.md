@@ -11,6 +11,8 @@ layout: layouts/post.njk
 
 Repo: https://github.com/hugozap/mcp-inspector
 
+![mcp-inspector TUI showing live MCP traffic](/img/mcp-inspector.png)
+
 If you've built or debugged an MCP (Model Context Protocol) server, you know the usual routine: reading raw JSON from logs or sprinkling print statements to see what's actually being sent back and forth.
 
 `mcp-inspector` is a small terminal tool I built to fix that. It sits between an MCP client and server as a proxy, captures every message, and lets you browse them live in a navigable TUI — no configuration needed.
