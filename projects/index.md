@@ -9,6 +9,9 @@ eleventyNavigation:
 
 ## Recent projects
 
+- [MCP Inspector](https://github.com/hugozap/mcp-inspector)
+  A TUI proxy that intercepts and visualizes MCP (Model Context Protocol) traffic in real time
+
 - Diagram Codes Studio (Desktop)
   - Documentation: https://hugozap.github.io/diagram-codes-desktop-app/
   - Binaries (Mac/Win): https://github.com/hugozap/diagram-codes-desktop-app/releases/tag/v1.0.40
