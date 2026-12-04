@@ -19,4 +19,10 @@ If you've built or debugged an MCP (Model Context Protocol) server, you know the
 
 It runs headlessly as the actual server command (for example inside Claude Desktop's config), broadcasting traffic over a Unix socket, while `mcp-inspector view` connects from any terminal to show requests, responses, notifications and errors in real time. You can filter by message type, search live, and export a session to NDJSON.
 
-It's written in Rust and installable via `cargo install mcp-inspector`. SSE/HTTP proxy mode is on the roadmap.
+It's written in Rust and available on crates.io:
+
+```bash
+cargo install mcp-inspector
+```
+
+SSE/HTTP proxy mode and pre-built binaries are on the roadmap.
