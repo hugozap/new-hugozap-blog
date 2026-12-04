@@ -1,5 +1,5 @@
 /* =========================================================================
-   hugozap.com: "The Sleeping City" CRT background
+   hugozap.com: CRT background. Default scene "The Listening Valley"; ?scene=city shows the game's "Sleeping City"
    A port of the Filament game's retro pipeline (see DESIGN.md):
      - the city draws in Canvas2D into a LOW-RES virtual canvas (integer pixel scale S)
      - GL pass 1 COMPOSE: GLSL sky (gradient, stars, moon, clouds) under the city
@@ -46,11 +46,33 @@
       'float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x), mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x), f.y); }\n' +
       'float fbm(vec2 p){ float v=0.0, a=0.5; for(int i=0;i<5;i++){ v+=a*noise(p); p=p*2.03+vec2(17.0,9.0); a*=0.5; } return v; }\n',
     FS_COMPOSE: `
-      uniform sampler2D uSrc; uniform vec2 uRes; uniform float uTime; uniform vec2 uMoon; uniform float uMoonR; uniform vec2 uOff; uniform float uDark;
+      uniform sampler2D uSrc; uniform vec2 uRes; uniform float uTime; uniform vec2 uMoon; uniform float uMoonR; uniform vec2 uOff; uniform float uDark; uniform float uScene;
+      const vec3 MID=vec3(0.043,0.055,0.165); const vec3 DUS=vec3(0.133,0.149,0.353); const vec3 HOR=vec3(0.204,0.200,0.431); const vec3 LIL=vec3(0.788,0.765,0.941); const vec3 HAZ=vec3(0.357,0.353,0.620); const vec3 WHT=vec3(0.949,0.933,1.0);
+      // "The Listening Valley": a desert sky with the Milky Way and a low crescent moon
+      vec3 valleySky(vec2 sp, float y){
+        vec3 c=mix(MID*0.75,DUS*0.9,smoothstep(0.0,0.8,y)); c=mix(c,HOR,smoothstep(0.66,0.92,y));
+        c+=HAZ*0.12*exp(-pow((y-0.86)*7.0,2.0));                                  // airglow over the ridges
+        vec2 m=sp/uRes.y; vec2 dv=normalize(vec2(1.0,-0.55)); vec2 nv=vec2(-dv.y,dv.x);
+        float dist=dot(m-vec2(0.55,0.30),nv), along=dot(m,dv);
+        float band=exp(-dist*dist/0.020);
+        float cloud=fbm(vec2(along*2.6,dist*8.0)+vec2(uTime*0.002,0.0));
+        float dust=fbm(vec2(along*4.5+7.0,dist*20.0+3.0));
+        float lane=smoothstep(0.48,0.70,dust)*exp(-pow(dist+0.012,2.0)/0.0016);
+        float mw=band*(0.30+0.95*cloud)*(1.0-0.85*lane);
+        c=mix(c,mix(HAZ,LIL,0.35+0.4*cloud),clamp(mw*0.62,0.0,0.75)*(1.0-smoothstep(0.62,0.85,y)));
+        vec2 g=floor(sp/2.0); float h=hash(g);                                      // stars, crowded inside the band
+        float th=0.992-0.035*band*cloud;
+        if(h>th && y<0.78){ float tw=0.5+0.5*sin(uTime*(0.6+h*3.0)+h*90.0); c=mix(c,(h>0.9985?WHT:LIL),0.30+0.6*tw*tw); }
+        float d=length(sp-uMoon), d2=length(sp-uMoon-vec2(uMoonR*0.45,-uMoonR*0.18));   // crescent
+        c+=LIL*0.10*exp(-d/(uMoonR*2.0));
+        if(d<uMoonR && d2>uMoonR*0.92) c=mix(LIL,WHT,0.3);
+        return c;
+      }
       void main(){
         vec2 px=vec2(vUv.x,1.0-vUv.y)*uRes; vec2 sp=px+uOff; float y=sp.y/uRes.y;
-        vec3 MID=vec3(0.043,0.055,0.165), DUS=vec3(0.133,0.149,0.353), HOR=vec3(0.204,0.200,0.431), LIL=vec3(0.788,0.765,0.941), HAZ=vec3(0.357,0.353,0.620);
-        vec3 c=mix(MID,DUS,smoothstep(0.0,0.6,y)); c=mix(c,HOR,smoothstep(0.5,0.85,y));
+        vec3 c;
+        if(uScene>0.5){ c=valleySky(sp,y); } else {
+        c=mix(MID,DUS,smoothstep(0.0,0.6,y)); c=mix(c,HOR,smoothstep(0.5,0.85,y));
         c+=LIL*0.09*exp(-pow((y-0.8)*5.0,2.0));
         vec2 g=floor(sp/2.0); float h=hash(g);
         if(h>0.991 && y<0.62){ float tw=0.5+0.5*sin(uTime*(0.7+h*3.0)+h*90.0); c=mix(c,LIL,0.25+0.6*tw*tw); }
@@ -64,6 +86,7 @@
         float lit=exp(-length(sp-uMoon)/(uRes.y*0.32));
         vec3 cc=mix(DUS*1.15, mix(HAZ,LIL,0.55), 0.25+0.75*lit);
         c=mix(c,cc,cl*0.8);
+        }
         c*=1.0-uDark*0.55;
         vec4 s=texture2D(uSrc,vUv); c=mix(c,s.rgb,s.a);
         gl_FragColor=vec4(c,1.0);
@@ -149,8 +172,8 @@
       const gl = this.gl;
       gl.bindTexture(gl.TEXTURE_2D, this.srcTex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
-      const sky = City.skyParams();
-      this.pass(this.pCompose, this.A, [['uSrc', this.srcTex]], u => { gl.uniform2f(u.uRes, W, H); gl.uniform1f(u.uTime, t); gl.uniform2f(u.uMoon, sky.mx, sky.my); gl.uniform1f(u.uMoonR, sky.mr); gl.uniform2f(u.uOff, sky.ox, sky.oy); gl.uniform1f(u.uDark, City.black); });
+      const sky = Scene.skyParams();
+      this.pass(this.pCompose, this.A, [['uSrc', this.srcTex]], u => { gl.uniform2f(u.uRes, W, H); gl.uniform1f(u.uTime, t); gl.uniform2f(u.uMoon, sky.mx, sky.my); gl.uniform1f(u.uMoonR, sky.mr); gl.uniform2f(u.uOff, sky.ox, sky.oy); gl.uniform1f(u.uDark, Scene.black); gl.uniform1f(u.uScene, Scene.id); });
       this.pass(this.pQuant, this.B, [['uA', this.A.t]], u => { gl.uniform2f(u.uRes, W, H); gl.uniform3fv(u.uPal, this.pal); gl.uniform1f(u.uDither, FX.dither); gl.uniform1f(u.uDitherSky, FX.ditherSky); });
       this.pass(this.pBright, this.C, [['uA', this.A.t]]);
       for (const r of [1, 2.2]) {
@@ -290,6 +313,178 @@
     },
   };
 
+  // ---------- "The Listening Valley" (the blog's own scene) ----------
+  // A radio observatory in a desert valley at night. Back→front: sky (GLSL: Milky Way, crescent) → meteors →
+  // far ridges → mesas with an optical dome → the radio source and its signal → valley floor, rail track and cable,
+  // control building → radio dishes (they slew to track the source; the source follows the pointer) → foreground rocks.
+  // Reading locks the dishes on one by one: feed lights go warm, the signal flows to them, data pulses run to the building.
+  const Valley = {
+    id: 1, seed: 11, lit: 0.12, litTarget: 0.12, base: 0.12, lock: 0, lockTarget: 0, stow: 0, stowTarget: 0,
+    black: 0, blackTarget: 0, wave: -1, flicker: 0, t: 0, dt: 0.016, px: 0, py: 0, tpx: 0, tpy: 0,
+    par(k) { return [-W * 0.03 + this.px * -k * U, this.py * -k * 0.5 * U]; },
+    skyParams() { const [ox, oy] = this.par(6); return { mx: W * 0.115, my: H * 0.16, mr: Math.max(4, Math.min(W, H) * 0.028), ox: -ox - W * 0.03, oy: -oy }; },
+    build() {
+      const R = mulberry(this.seed); const hz = H * 0.80; this.hz = hz; const WW = Math.ceil(W * 1.06);
+      const mk = () => { const c = document.createElement('canvas'); c.width = WW; c.height = H; return [c, c.getContext('2d')]; };
+      // 2D fallback sky (GL mode draws it in GLSL)
+      { const [c, g] = mk(); const s = g.createLinearGradient(0, 0, 0, hz); s.addColorStop(0, '#05061A'); s.addColorStop(0.7, P.midnight); s.addColorStop(1, '#34336E');
+        g.fillStyle = s; g.fillRect(0, 0, WW, H);
+        for (let i = 0; i < 900; i++) { const a = R(), d = (R() + R() + R() - 1.5) * H * 0.09; const x = a * WW, y = H * 0.55 - a * WW * 0.55 * (H / WW) * 1.6 + d;
+          g.fillStyle = `rgba(201,195,240,${0.05 + R() * 0.12})`; g.fillRect(R2(x), R2(y), 2, 2); }
+        for (let i = 0; i < 220; i++) { g.fillStyle = `rgba(201,195,240,${0.3 + R() * 0.6})`; g.fillRect(R2(R() * WW), R2(R() * hz * 0.9), 1, 1); }
+        this.sky = c; }
+      // ridge profile by midpoint displacement
+      const ridge = (n, rough) => { const a = new Float32Array(n + 1); a[0] = R(); a[n] = R(); let step = n, amp = 1;
+        while (step > 1) { const h = step >> 1; for (let i = h; i < n; i += step) a[i] = (a[i - h] + a[i + h]) / 2 + (R() - 0.5) * amp; step = h; amp *= rough; }
+        let lo = Infinity, hi = -Infinity; for (const v of a) { lo = Math.min(lo, v); hi = Math.max(hi, v); } return Array.from(a, v => (v - lo) / (hi - lo || 1)); };
+      { const [c, g] = mk(); // far ridges: two bands, the further one lighter (atmospheric perspective)
+        const draw = (prof, top, amp, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, H);
+          prof.forEach((v, i) => g.lineTo(R2(i / (prof.length - 1) * WW), R2(top + (1 - v) * amp))); g.lineTo(WW, H); g.fill(); };
+        draw(ridge(128, 0.55), hz - H * 0.17, H * 0.12, '#34336E');
+        draw(ridge(64, 0.6), hz - H * 0.09, H * 0.08, '#22265A');
+        this.far = c; }
+      { const [c, g] = mk(); // mesas: flat tops, steep sides, a moonlit rim
+        g.fillStyle = '#161A42'; this.dome = null; let x = -20;
+        while (x < WW) { const w = R2((60 + R() * 140) * U * 2), h = R2(H * (0.03 + R() * 0.07)), gap = R2((30 + R() * 120) * U * 2), top = R2(hz - h + H * 0.03);
+          if (R() < 0.75) { g.beginPath(); g.moveTo(x, H); g.lineTo(x + w * 0.12, top + 2); g.lineTo(x + w * 0.15, top); g.lineTo(x + w * 0.85, top); g.lineTo(x + w * 0.88, top + 2); g.lineTo(x + w, H); g.fill();
+            g.fillStyle = '#34336E'; g.fillRect(R2(x + w * 0.15), top, R2(w * 0.7), 1); g.fillStyle = '#161A42';
+            if (!this.dome && x > WW * 0.72) this.dome = [R2(x + w * 0.5), top]; }
+          x += w + gap; }
+        g.fillRect(0, R2(hz + H * 0.02), WW, H);
+        if (this.dome) { const [dx, dy] = this.dome, r = Math.max(3, R2(H * 0.016)); g.fillRect(dx - r, dy - r, r * 2 + 1, r); pdisc(dx, dy - r, r, null); g.fillStyle = '#0B0E2A'; }
+        this.mesa = c; }
+      { const [c, g] = mk(); // valley floor, rail track (the array's transporter rail), cable trench
+        const fy = R2(H * 0.86); this.floorY = fy;
+        g.fillStyle = '#0B0E2A'; g.fillRect(0, fy, WW, H);
+        g.fillStyle = '#22265A'; g.fillRect(0, fy, WW, 1); g.fillRect(0, fy + 3, WW, 1);
+        g.fillStyle = '#161A42'; for (let x = 0; x < WW; x += 5) g.fillRect(x, fy + 1, 2, 2);
+        this.floor = c; }
+      { const [c, g] = mk(); // foreground: rocks and yucca stalks, only at the sides
+        g.fillStyle = '#05061A'; const base = R2(H * 0.95);
+        for (const side of [0, 1]) { let x = side ? WW * 0.78 : -10; const end = side ? WW + 10 : WW * 0.24;
+          while (x < end) { const w = R2((14 + R() * 40) * U * 2), h = R2((4 + R() * 14) * U * 2);
+            g.beginPath(); g.moveTo(x, H); g.lineTo(x + w * 0.2, base - h); g.lineTo(x + w * 0.7, base - h * 0.8); g.lineTo(x + w, H); g.fill(); x += w * 0.8; }
+          for (let i = 0; i < 3; i++) { const yx = R2(side ? WW * (0.82 + R() * 0.14) : WW * (0.02 + R() * 0.16)), yh = R2(H * (0.05 + R() * 0.05));
+            g.fillRect(yx, base - yh, 1, yh); for (let k = 0; k < 6; k++) { const ly = base - R2(yh * (0.55 + k * 0.07)); g.fillRect(yx - 2 - (k & 1), ly, 2, 1); g.fillRect(yx + 1, ly + 1, 2 + (k & 1), 1); } } }
+        g.fillRect(0, base, WW, H); this.fore = c; }
+      // the array: big dishes at the sides (they show around the reading panel), small ones far off in the middle
+      const D = [[0.045, 0.92, 0.105], [0.175, 0.875, 0.06], [0.27, 0.85, 0.035], [0.42, 0.835, 0.025], [0.58, 0.835, 0.025], [0.70, 0.85, 0.035], [0.79, 0.875, 0.058], [0.935, 0.925, 0.11]];
+      this.dishes = D.map(([fx, fb, fr], i) => ({ x: R2(W * fx), base: R2(H * fb), R: Math.max(4, H * fr), k: 14 + fr * 220, a: (R() - 0.5) * 0.6, nod: 0, thr: 0, ph: R() * 6.28 }));
+      const order = this.dishes.map((d, i) => i).sort((a, b) => Math.abs(this.dishes[b].x - W / 2) - Math.abs(this.dishes[a].x - W / 2)); // outer (visible) dishes lock first
+      order.forEach((di, n) => { this.dishes[di].thr = (n + 0.5) / order.length * 0.97; });
+      this.bld = { x: R2(W * 0.105), y: R2(H * 0.86), w: Math.max(14, R2(W * 0.05)), h: Math.max(8, R2(H * 0.045)) };
+      this.windows = []; for (let i = 0; i < 6; i++) this.windows.push({ th: (i + R() * 0.8) / 6.5, on: 0, wake: 0 });
+      this.src = { x: W * 0.5, y: H * 0.2 }; this.rings = []; this.ringT = 0; this.pulses = []; this.pulseT = 0;
+      this.meteor = { t: -1, next: 8 }; this.car = { x: -0.2, next: 12, on: false };
+    },
+    // ---- reactions ----
+    setProgress(f) { this.lockTarget = clamp(f, 0, 1); this.litTarget = this.base + (1 - this.base) * 0.8 * clamp(f, 0, 1); kick(); },
+    celebrate() { this.wave = 0; this.lockTarget = 1; this.litTarget = 1; FX.win = 1; for (const d of this.dishes) d.nod = 1; kick(); },
+    wake(fx) { if (!this.dishes) return; let best = null, bd = 1e9; for (const d of this.dishes) { const dd = Math.abs(d.x - fx * W); if (dd < bd) { bd = dd; best = d; } }
+      if (best) best.nod = 1; this.windows[Math.floor(Math.random() * this.windows.length)].wake = 1; kick(); },
+    startle() { this.flicker = 1; FX.pulse = 1; kick(); },
+    blackout() { this.blackTarget = 0.85; this.lockTarget = 0; this.litTarget = 0; this.stowTarget = 1; FX.lossT = 1; kick(); },
+    busy() { return Math.abs(this.lock - this.lockTarget) > 0.002 || Math.abs(this.lit - this.litTarget) > 0.002 || Math.abs(this.black - this.blackTarget) > 0.002 ||
+      Math.abs(this.stow - this.stowTarget) > 0.002 || this.wave >= 0 || this.dishes.some(d => d.nod > 0 || Math.abs(d.a - this.aim(d)) > 0.01); },
+    hub(d) { const [ox, oy] = this.par(d.k); return [d.x + ox, d.base + oy - d.R * 1.15]; },
+    aim(d) { const [hx, hy] = this.hub(d); const a = Math.atan2(this.src.x - hx, hy - this.src.y); return lerp(clamp(a, -1.2, 1.2), 0, this.stow); },
+    update(dt) {
+      this.dt = dt; this.t += dt;
+      const k = Math.min(1, dt * 1.5);
+      this.lit += (this.litTarget - this.lit) * k; this.lock += (this.lockTarget - this.lock) * k; this.stow += (this.stowTarget - this.stow) * Math.min(1, dt * 0.8);
+      this.black += clamp(this.blackTarget - this.black, -dt * 0.8, dt * 1.4);
+      this.flicker = Math.max(0, this.flicker - dt * 2.2);
+      if (this.wave >= 0) { this.wave += dt * 0.5; if (this.wave > 1.4) this.wave = -1; }
+      this.px += (this.tpx - this.px) * Math.min(1, dt * 2); this.py += (this.tpy - this.py) * Math.min(1, dt * 2);
+      // the radio source: drifts slowly across the sky; the pointer pulls it
+      const tx = W * (0.5 + 0.22 * Math.sin(this.t * 0.021) + this.px * 0.75), ty = H * (0.2 + 0.04 * Math.sin(this.t * 0.033) + this.py * 0.1);
+      const sk = still ? 1 : Math.min(1, dt * 0.6); this.src.x += (tx - this.src.x) * sk; this.src.y += (ty - this.src.y) * sk;
+      // dishes slew like machines: rate-limited, a little lag each
+      for (const d of this.dishes) { const want = this.aim(d) + Math.sin(d.nod * 9) * 0.12 * d.nod; const maxv = 0.35 * dt;
+        d.a = still ? want : d.a + clamp(want - d.a, -maxv, maxv); d.nod = Math.max(0, d.nod - dt * 1.2); }
+      for (const w of this.windows) w.wake = Math.max(0, w.wake - dt * 0.4);
+      if (still) return;
+      // signal rings from the source while anything is locked
+      this.ringT -= dt; if (this.ringT <= 0 && this.lock > 0.02 && this.stow < 0.5) { this.ringT = 3.2; this.rings.push({ r: 0, a: 1 }); }
+      for (let i = this.rings.length - 1; i >= 0; i--) { const r = this.rings[i]; r.r += dt * H * 0.04; r.a -= dt * 0.35; if (r.a <= 0) this.rings.splice(i, 1); }
+      // data pulses along the cable from locked dishes to the control building
+      this.pulseT -= dt; if (this.pulseT <= 0) { this.pulseT = 0.35;
+        const locked = this.dishes.filter(d => this.lock >= d.thr && this.stow < 0.5); if (locked.length) { const d = locked[Math.floor(Math.random() * locked.length)]; this.pulses.push({ x: d.x, to: this.bld.x + this.bld.w / 2 }); } }
+      for (let i = this.pulses.length - 1; i >= 0; i--) { const p = this.pulses[i]; const dir = Math.sign(p.to - p.x); p.x += dir * dt * W * 0.09; if (Math.sign(p.to - p.x) !== dir) this.pulses.splice(i, 1); }
+      const m = this.meteor; if (m.t >= 0) { m.t += dt; if (m.t > 0.7) { m.t = -1; m.next = 14 + Math.random() * 20; } } else { m.next -= dt; if (m.next <= 0) { m.t = 0; m.x = W * (0.1 + Math.random() * 0.8); m.y = H * (0.04 + Math.random() * 0.2); m.dx = (Math.random() < 0.5 ? -1 : 1); } }
+      const c = this.car; if (c.on) { c.x += dt * 0.025; if (c.x > 1.15) { c.on = false; c.next = 25 + Math.random() * 25; } } else { c.next -= dt; if (c.next <= 0) { c.on = true; c.x = -0.15; } }
+    },
+    drawDish(d, warm) {
+      const [hx, hy] = this.hub(d); const Rr = d.R, base = hy + Rr * 1.15; const a = d.a;
+      const far = d.R < H * 0.04, body = far ? '#34336E' : d.R < H * 0.07 ? '#161A42' : '#0B0E2A', face = far ? '#5B5A9E' : d.R < H * 0.07 ? '#34336E' : '#22265A';
+      ctx.fillStyle = body; // pedestal and yoke
+      ctx.beginPath(); ctx.moveTo(hx - Rr * 0.30, base); ctx.lineTo(hx - Rr * 0.10, hy); ctx.lineTo(hx + Rr * 0.10, hy); ctx.lineTo(hx + Rr * 0.30, base); ctx.fill();
+      ctx.fillRect(R2(hx - Rr * 0.38), R2(base - 1), R2(Rr * 0.76), 2);
+      const dx = Math.sin(a), dy = -Math.cos(a), qx = Math.cos(a), qy = Math.sin(a); // pointing dir and rim axis
+      const cx = hx + dx * Rr * 0.12, cy = hy + dy * Rr * 0.12;
+      ctx.beginPath(); for (let i = 0; i <= 18; i++) { const t = Math.PI * i / 18; ctx.lineTo(cx + qx * Rr * Math.cos(t) - dx * Rr * 0.42 * Math.sin(t), cy + qy * Rr * Math.cos(t) - dy * Rr * 0.42 * Math.sin(t)); } ctx.fill(); // the bowl
+      ctx.fillStyle = face; ctx.beginPath(); for (let i = 0; i <= 24; i++) { const t = Math.PI * 2 * i / 24; ctx.lineTo(cx + qx * Rr * Math.cos(t) + dx * Rr * 0.13 * Math.sin(t), cy + qy * Rr * Math.cos(t) + dy * Rr * 0.13 * Math.sin(t)); } ctx.fill(); // the dish face
+      ctx.fillStyle = far ? '#8A85C8' : '#5B5A9E'; // moonlit rim on the moon side (the moon is to the left)
+      for (let i = 0; i <= 8; i++) { const t = Math.PI * (0.55 + i / 16); ctx.fillRect(R2(cx + qx * Rr * Math.cos(t) - dx * Rr * 0.13 * Math.sin(t)), R2(cy + qy * Rr * Math.cos(t) - dy * Rr * 0.13 * Math.sin(t)), 1, 1); }
+      const fx = cx + dx * Rr * 0.78, fy = cy + dy * Rr * 0.78; // feed legs and the receiver
+      ctx.strokeStyle = body; ctx.lineWidth = 1; ctx.beginPath();
+      for (const s of [-0.9, 0.9]) { ctx.moveTo(cx + qx * Rr * s, cy + qy * Rr * s); ctx.lineTo(fx, fy); } ctx.stroke();
+      const on = this.lock >= d.thr && this.stow < 0.5;
+      const led = Math.max(1, R2(Rr * 0.09));
+      if (on) { ctx.fillStyle = `rgba(255,179,71,${0.9 * warm})`; ctx.fillRect(R2(fx) - led, R2(fy) - led, led * 2, led * 2); ctx.fillStyle = `rgba(255,241,214,${warm})`; ctx.fillRect(R2(fx) - (led > 1 ? 1 : 0), R2(fy) - (led > 1 ? 1 : 0), Math.max(1, led), Math.max(1, led)); }
+      else { ctx.fillStyle = (d.nod > 0.3 && Math.sin(d.nod * 30) > 0) ? '#C9C3F0' : '#34336E'; ctx.fillRect(R2(fx) - led, R2(fy) - led, led * 2, led * 2); }
+      return [fx, fy, on];
+    },
+    draw() {
+      const t = this.t, dim = 1 - this.black, gl = GLX.ok, warm = 1 - this.black * 0.8;
+      ctx.clearRect(0, 0, W, H);
+      let [ox, oy] = this.par(6);
+      if (!gl) { ctx.drawImage(this.sky, R2(ox), R2(oy)); const sp = this.skyParams(); pdisc(R2(sp.mx + ox + W * 0.03), R2(sp.my + oy), R2(sp.mr), P.lilac); ctx.fillStyle = '#0B0E2A'; pdisc(R2(sp.mx + ox + W * 0.03 + sp.mr * 0.45), R2(sp.my + oy - sp.mr * 0.18), R2(sp.mr * 0.92), null); }
+      const m = this.meteor; if (m.t >= 0) { const k = m.t / 0.7, x = m.x + m.dx * k * W * 0.15 + ox, y = m.y + k * H * 0.1 + oy;
+        ctx.strokeStyle = `rgba(242,238,255,${0.9 * (1 - k)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - m.dx * 50 * U, y - 34 * U); ctx.lineTo(x, y); ctx.stroke(); }
+      // the radio source: a pulsing point; rings when the array is listening; a big ring when a post is finished
+      const sx = R2(this.src.x), sy = R2(this.src.y), sOn = (1 - this.stow) * dim;
+      if (sOn > 0.05) { const p = still ? 1 : 0.6 + 0.4 * Math.sin(t * 3.1); const col = this.lock > 0.98 ? '255,241,214' : '242,238,255';
+        ctx.fillStyle = `rgba(${col},${p * sOn})`; ctx.fillRect(sx - 1, sy, 3, 1); ctx.fillRect(sx, sy - 1, 1, 3);
+        ctx.fillStyle = `rgba(201,195,240,${0.35 * p * sOn})`; ctx.fillRect(sx - 3, sy, 1, 1); ctx.fillRect(sx + 3, sy, 1, 1); ctx.fillRect(sx, sy - 3, 1, 1); ctx.fillRect(sx, sy + 3, 1, 1); }
+      const ring = (r, a, col) => { ctx.fillStyle = col.replace('A', a.toFixed(3)); const n = Math.max(12, Math.floor(r * 0.7)); for (let i = 0; i < n; i++) { if (i % 3 === 2) continue; const th = i / n * Math.PI * 2; ctx.fillRect(R2(sx + Math.cos(th) * r), R2(sy + Math.sin(th) * r * 0.9), 1, 1); } };
+      for (const r of this.rings) ring(r.r, r.a * 0.5 * sOn, this.lock > 0.98 ? 'rgba(255,208,138,A)' : 'rgba(201,195,240,A)');
+      if (this.wave >= 0) { const w = this.wave; ring(w * W * 0.6, (1 - w / 1.4) * 0.9, 'rgba(255,179,71,A)'); ring(w * W * 0.45, (1 - w / 1.4) * 0.6, 'rgba(255,241,214,A)'); }
+      [ox, oy] = this.par(10); ctx.drawImage(this.far, R2(ox), R2(oy));
+      [ox, oy] = this.par(16); ctx.drawImage(this.mesa, R2(ox), R2(oy));
+      if (this.dome) { const r = Math.max(3, R2(H * 0.016)); const slit = this.lock > 0.5 && this.stow < 0.5; ctx.fillStyle = slit ? `rgba(255,208,138,${0.85 * warm})` : '#22265A'; ctx.fillRect(R2(this.dome[0] + ox), R2(this.dome[1] + oy - r * 2 + 1), 1, r + 1); }
+      const sorted = this.dishes.slice().sort((a, b) => a.R - b.R);
+      const feeds = [];
+      for (const d of sorted) { if (d.R >= H * 0.04) continue; feeds.push(this.drawDish(d, warm)); }
+      [ox, oy] = this.par(26); ctx.drawImage(this.floor, R2(ox), R2(oy));
+      const fy = this.floorY + R2(oy) + 2;
+      const c = this.car; if (c.on) { const cx = R2(c.x * W + ox); ctx.fillStyle = '#05061A'; ctx.fillRect(cx - 6, fy - 4, 9, 3); ctx.fillRect(cx - 4, fy - 6, 5, 2); ctx.fillStyle = `rgba(255,241,214,${0.9 * warm})`; ctx.fillRect(cx + 3, fy - 3, 1, 1);
+        ctx.fillStyle = `rgba(255,241,214,${0.12 * warm})`; ctx.fillRect(cx + 4, fy - 4, R2(W * 0.04), 3); }
+      for (const p of this.pulses) { ctx.fillStyle = `rgba(255,179,71,${0.85 * warm})`; ctx.fillRect(R2(p.x + ox), fy, 2, 1); }
+      // control building with lit windows and a tower beacon
+      const b = this.bld, bx = R2(b.x + ox), by = R2(b.y + oy);
+      ctx.fillStyle = '#05061A'; ctx.fillRect(bx, by - b.h, b.w, b.h); ctx.fillRect(bx + 2, by - b.h - 2, b.w - 4, 2);
+      ctx.fillRect(bx + b.w - 4, R2(by - b.h - H * 0.07), 1, R2(H * 0.07)); ctx.fillRect(bx + b.w - 6, R2(by - b.h - H * 0.05), 5, 1);
+      const bl = still ? 1 : (Math.sin(t * 2.0) > 0.7 ? 1 : 0.15); ctx.fillStyle = `rgba(255,179,71,${bl * warm})`; ctx.fillRect(bx + b.w - 4, R2(by - b.h - H * 0.07) - 1, 1, 2);
+      const fl = this.flicker > 0 ? (Math.sin(t * 60) > 0 ? 0.35 : 1) : 1, kk = still ? 1 : 1 - Math.exp(-this.dt * 3);
+      const ww = Math.max(2, R2(b.w / 9)), wy = by - R2(b.h * 0.6);
+      this.windows.forEach((w, i) => { const want = (w.th < this.lit || w.wake > 0.05) ? 1 : 0; w.on += (want - w.on) * kk; const a = Math.min(1, w.on * fl * dim);
+        ctx.fillStyle = a < 0.05 ? '#161A42' : `rgba(255,179,71,${a})`; ctx.fillRect(bx + 2 + i * (ww + R2(ww * 0.45)), wy, ww, Math.max(2, R2(b.h * 0.25))); });
+      for (const d of sorted) { if (d.R < H * 0.04) continue; feeds.push(this.drawDish(d, warm)); }
+      // the signal reaching each locked dish: a dotted wave falling from the source
+      if (sOn > 0.05) for (const [fx, fyy, on] of feeds) { if (!on) continue;
+        const L = Math.hypot(fx - sx, fyy - sy), nx = (fx - sx) / L, ny = (fyy - sy) / L; const n = Math.floor(L / 7);
+        for (let i = 1; i < n; i++) { const s = i / n; const ph = (s * L - t * 26) * 0.35; const off = Math.sin(ph) * 1.5;
+          const a = (0.15 + 0.35 * Math.max(0, Math.sin(ph * 0.25))) * sOn * (still ? 0.6 : 1);
+          ctx.fillStyle = `rgba(255,208,138,${a})`; ctx.fillRect(R2(sx + nx * s * L - ny * off), R2(sy + ny * s * L + nx * off), 1, 1); } }
+      [ox, oy] = this.par(40); ctx.drawImage(this.fore, R2(ox), R2(oy));
+      if (this.black > 0) { ctx.fillStyle = `rgba(5,6,26,${this.black * 0.45})`; ctx.fillRect(0, 0, W, H); }
+    },
+  };
+  City.id = 0;
+  City.busy = function () { return Math.abs(this.lit - this.litTarget) > 0.002 || Math.abs(this.black - this.blackTarget) > 0.002 || this.wave >= 0 || this.windows.some(w => w.wake > 0); };
+  const Scene = qs.get('scene') === 'city' ? City : Valley;
+
   // ---------- Loop ----------
   const still = reduce;
   let running = false, raf = 0, last = 0, acc = 0, idle = 0, enabled = false, T = 0;
@@ -298,7 +493,7 @@
     S = Math.max(2, Math.floor(innerHeight / 340));
     W = Math.ceil(innerWidth / S); H = Math.ceil(innerHeight / S); U = H / 800;
     src.width = W; src.height = H; ctx.imageSmoothingEnabled = false;
-    City.build();
+    Scene.build();
     if (GLX.ok) GLX.resize();
     kick();
   }
@@ -310,10 +505,10 @@
       if (!still) T += step;
       FX.pulse = Math.max(0, FX.pulse - step * 3); FX.win = Math.max(0, FX.win - step * 0.7);
       FX.loss = FX.lossT > 0 ? Math.min(1, FX.loss + step * 1.5) : Math.max(0, FX.loss - step * 3);
-      City.update(step); City.draw();
+      Scene.update(step); Scene.draw();
       if (GLX.ok) GLX.render(T);
       // reduced motion: stop drawing once everything has settled
-      if (still) { const busy = Math.abs(City.lit - City.litTarget) > 0.002 || Math.abs(City.black - City.blackTarget) > 0.002 || City.wave >= 0 || FX.win > 0 || FX.pulse > 0 || City.windows.some(w => w.wake > 0);
+      if (still) { const busy = Scene.busy() || FX.win > 0 || FX.pulse > 0;
         idle = busy ? 0 : idle + 1; if (idle > 3) { running = false; return; } }
     }
     raf = requestAnimationFrame(frame);
@@ -329,7 +524,7 @@
       if (!GLX.init()) GLX.ok = false;
       addEventListener('resize', resize);
       document.addEventListener('visibilitychange', () => document.hidden ? stop() : kick());
-      addEventListener('pointermove', e => { City.tpx = e.clientX / innerWidth - 0.5; if (!still) kick(); }, { passive: true });
+      addEventListener('pointermove', e => { Scene.tpx = e.clientX / innerWidth - 0.5; if (!still) kick(); }, { passive: true });
       resize();
     }
     document.body.prepend(GLX.ok ? glc : src);
@@ -341,11 +536,11 @@
   window.HZCity = {
     enable, disable,
     get enabled() { return enabled; },
-    setProgress: (f) => City.setProgress(f),
-    scroll: (f) => { City.tpy = f - 0.5; if (!still) kick(); },
-    celebrate: () => City.celebrate(),
-    wake: (fx) => City.wake(fx),
-    startle: () => City.startle(),
-    blackout: () => City.blackout(),
+    setProgress: (f) => Scene.setProgress(f),
+    scroll: (f) => { Scene.tpy = f - 0.5; if (!still) kick(); },
+    celebrate: () => Scene.celebrate(),
+    wake: (fx) => Scene.wake(fx),
+    startle: () => Scene.startle(),
+    blackout: () => Scene.blackout(), FX), W, H, gl: GLX.ok }; },
   };
 })();

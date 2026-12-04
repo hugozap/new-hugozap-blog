@@ -1,8 +1,13 @@
-# Design: "The Sleeping City" on a CRT
+# Design: "The Listening Valley" on a CRT
 
-The blog borrows the art direction of my game *Filament*: a sleeping city at night in flat, layered silhouettes, seen
-through an old CRT. In the game the only warm light is the filament you draw. Here the only warm light is what you
-have **read**: reading a post lights windows across the city.
+The blog borrows the art direction and the retro medium of my game *Filament* (palette, rules, CRT pipeline), but has
+its own scene: **The Listening Valley**, a radio observatory in a desert valley at night. Posts are transmissions and
+the reader tunes in. In the game the only warm light is the filament you draw; here it is what you have **read**.
+
+The scene (`js/crt.js`, `Valley`), back to front: a GLSL sky with the Milky Way, dust lanes and a low crescent → meteors →
+far ridges → mesas with an optical dome → the radio source (it drifts, and follows the pointer) → valley floor, transporter
+rail and cable, control building → radio dishes that slew like machines to track the source → foreground rocks and yuccas.
+The big dishes stand at the sides so they show around the reading panel. The game's city is still there: `?scene=city`.
 
 ## Palette
 Six core colours, expanded into a 16-colour "hardware" palette (ramps between them). No other hues.
@@ -23,8 +28,10 @@ PAL16: `#05061A #0B0E2A #161A42 #22265A #34336E #5B5A9E #8A85C8 #C9C3F0 #F2EEFF 
    Code blocks are therefore monochrome lilac: syntax is told apart by brightness, not hue.
 2. **Depth through value.** The city is muted and low contrast; the reading panel has the highest contrast on screen.
 3. **Everything moves a little, nothing moves a lot.** Twinkle, drift, blink at 0.1–2 Hz. The text never moves.
-4. **The world answers the reader.** Scroll → city windows light up and the reading filament advances through numbered bulbs at each `h2`.
-   Finish a post → a wave of light crosses the city and the screen blooms. Hover a link → windows below it wake. 404 → blackout and glitch.
+4. **The world answers the reader.** Scroll → the reading filament advances through numbered bulbs at each `h2`, and the dishes lock on
+   one by one (feed lights go warm, a signal falls to them, data pulses run along the cable, the control room lights up).
+   Finish a post → a ring of light expands from the source and the screen blooms. Hover a link → the nearest dish nods.
+   404 → the dishes stow, the source goes dark, the screen glitches.
 5. **Flat shapes, pixel bevels, no textures** except the faint drafting grid inside the panel.
 
 ## The medium
