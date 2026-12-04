@@ -37,6 +37,9 @@ jobs:
 
       - run: yarn install --frozen-lockfile --non-interactive
 
+      - name: Check scripts parse
+        run: for f in js/*.js; do node --check "$f"; done
+
       - run: npx eleventy
 
       - uses: aws-actions/configure-aws-credentials@v4

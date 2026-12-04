@@ -541,6 +541,6 @@
     celebrate: () => Scene.celebrate(),
     wake: (fx) => Scene.wake(fx),
     startle: () => Scene.startle(),
-    blackout: () => Scene.blackout(), FX), W, H, gl: GLX.ok }; },
+    blackout: () => Scene.blackout(),
   };
 })();
