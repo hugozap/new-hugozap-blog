@@ -1,0 +1,32 @@
+/* Code blocks: a small monochrome phosphor screen. Syntax is told apart by VALUE, not hue
+   (style rule 2), so the only warm colour on the page stays the reading filament (rule 1). */
+code[class*="language-"],
+pre[class*="language-"] {
+  color: var(--lilac, #C9C3F0);
+  background: none;
+  text-shadow: 0 0 6px rgba(201, 195, 240, .25);
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  hyphens: none;
+}
+pre[class*="language-"] { background: var(--void, #05061A); }
+
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: var(--haze, #5B5A9E); font-style: italic; text-shadow: none; }
+.token.punctuation, .token.operator { color: var(--haze-2, #8A85C8); }
+.token.namespace { opacity: .75; }
+
+.token.keyword, .token.control, .token.directive, .token.statement, .token.atrule, .token.important, .token.selector, .token.tag {
+  color: var(--white, #F2EEFF);
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(242, 238, 255, .35);
+}
+.token.function, .token.class-name, .token.property, .token.attr-name, .token.variable { color: var(--white, #F2EEFF); }
+.token.string, .token.char, .token.attr-value, .token.regex, .token.url, .token.entity { color: var(--haze-2, #8A85C8); }
+.token.number, .token.boolean, .token.constant, .token.unit, .token.symbol { color: var(--lilac, #C9C3F0); text-decoration: underline dotted var(--haze, #5B5A9E); text-underline-offset: 3px; }
+.token.placeholder { color: var(--white, #F2EEFF); background: var(--deep, #161A42); }
+
+.token.inserted { background: rgba(91, 90, 158, .25); }
+.token.deleted { color: var(--ember, #FF5A5F); }
+.token.bold { font-weight: 600; }
+.token.italic { font-style: italic; }

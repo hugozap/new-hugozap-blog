@@ -1,4 +1,5 @@
 ---
+panelLabel: Projects
 layout: layouts/post.njk
 title: Projects
 templateClass: tmpl-post

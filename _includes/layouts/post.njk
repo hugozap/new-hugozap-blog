@@ -2,17 +2,35 @@
 layout: layouts/base.njk
 templateClass: tmpl-post
 ---
-<h1>{{ title }}</h1>
+{%- set isPost = tags and ("posts" in tags) -%}
+<article class="post{% if isPost %} is-post{% endif %}">
+  <header class="post-head">
+    <h1>{{ title }}</h1>
+    {%- if isPost %}
+    <p class="post-meta">
+      <time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time>
+      {%- for tag in tags %}{% if tag != "posts" %} <a class="tag" href="/tags/{{ tag | slug }}/">{{ tag }}</a>{% endif %}{% endfor %}
+    </p>
+    {%- endif %}
+  </header>
 
-{{ content | safe }}
+  {%- if isPost %}
+  <div class="read-bar" aria-hidden="true"><div class="read-bar-fill"></div></div>
+  <div class="filament" aria-hidden="true"><div class="filament-fill"></div></div>
+  {%- endif %}
 
-<p><a href="{{ '/' | url }}">← Home</a></p>
+  <div class="post-body">
+    {{ content | safe }}
+  </div>
 
-<aside class="tags-section">
-  <h2>Tags</h2>
-  <ul>
-    {% for tag in tags %}
-      <li><a href="/tags/{{ tag | slug }}">{{ tag }}</a></li>
-    {% endfor %}
-  </ul>
-</aside>
+  {%- if isPost %}
+  <p class="circuit-msg" aria-hidden="true">Circuit complete. Thanks for reading.</p>
+  {%- endif %}
+</article>
+
+<nav class="post-foot" aria-label="Post">
+  <a class="btn" href="{{ '/' | url }}">← Home</a>
+  {%- if isPost %}
+  <a class="btn" href="{{ '/posts/' | url }}">Archive</a>
+  {%- endif %}
+</nav>

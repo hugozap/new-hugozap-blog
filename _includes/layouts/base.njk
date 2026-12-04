@@ -5,38 +5,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ renderData.title or title or metadata.title }}</title>
     <meta name="Description" content="{{ renderData.description or description or metadata.description }}">
+    <meta name="theme-color" content="#0B0E2A">
+    <meta name="color-scheme" content="dark">
+    <link rel="preload" href="{{ '/fonts/hz5x7.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/css/index.css' | url }}">
-    <link rel="stylesheet" href="{{ '/css/prism-base16-monokai.dark.css' | url }}">
+    <link rel="stylesheet" href="{{ '/css/prism-filament.css' | url }}">
     <link rel="alternate" href="{{ metadata.feed.path | url }}" type="application/atom+xml" title="{{ metadata.title }}">
-     <link
-      href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,400&display=swap"
-      rel="stylesheet"
-    />
+    <script>
+      // before first paint: honour the saved CRT switch so the page never flashes the wrong state
+      try { if (localStorage.getItem('hz.fx') === '0' || /[?&]fx=0/.test(location.search)) document.documentElement.classList.add('fx-off'); } catch (e) {}
+    </script>
+    <script src="{{ '/js/crt.js' | url }}" defer></script>
+    <script src="{{ '/js/site.js' | url }}" defer></script>
   </head>
-  <body>
+  <body{% if pageId %} data-page="{{ pageId }}"{% endif %}>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="screen">
 
-    <header>
-      
-      
+      <header class="masthead">
+        <a class="logo" href="{{ '/' | url }}" aria-label="{{ metadata.title }}, home"><span class="logo-led" aria-hidden="true"></span>{{ metadata.title }}</a>
+        <p class="tagline">{{ metadata.description }}</p>
 
-      {#- Read more about `eleventy-navigation` at https://www.11ty.dev/docs/plugins/navigation/ #}
-      <ul class="nav">
-      {%- for entry in collections.all | eleventyNavigation %}
-        <li class="nav-item{% if entry.url == page.url %} nav-item-active{% endif %}"><a href="{{ entry.url | url }}">{{ entry.title }}</a></li>
-      {%- endfor %}
-      </ul>
-    </header>
+        {#- Read more about `eleventy-navigation` at https://www.11ty.dev/docs/plugins/navigation/ #}
+        <nav aria-label="Main">
+          <ul class="nav">
+          {%- for entry in collections.all | eleventyNavigation %}
+            <li class="nav-item{% if entry.url == page.url %} nav-item-active{% endif %}"><a href="{{ entry.url | url }}"{% if entry.url == page.url %} aria-current="page"{% endif %}>{{ entry.title }}</a></li>
+          {%- endfor %}
+          </ul>
+        </nav>
+      </header>
 
-    <main{% if templateClass %} class="{{ templateClass }}"{% endif %}>
-      
+      <main id="main" class="faceplate{% if templateClass %} {{ templateClass }}{% endif %}">
+        <span class="faceplate-tab">{{ panelLabel or "Channel HZ" }}</span>
+        <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span>
+        <span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
+        <div class="faceplate-inner">
+          {{ content | safe }}
+        </div>
+        <span class="part-label" aria-hidden="true">HZ-{{ collections.posts | length }} <span class="status-led"></span></span>
+      </main>
 
-      {{ content | safe }}
-    </main>
+      <footer class="footer">
+        <a href="{{ metadata.feed.path | url }}">RSS</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <button type="button" id="fx-switch" class="switch" role="switch" aria-checked="true" title="Turn the CRT effects and the animated city on or off"><span class="switch-led" aria-hidden="true"></span>CRT <span class="fx-state">ON</span></button>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>{{ metadata.author.name }}</span>
+      </footer>
 
-    <footer>
-      
-    </footer>
-
+    </div>
+    <div class="crt-overlay" aria-hidden="true"></div>
     <!-- Current page: {{ page.url | url }} -->
   </body>
 </html>
