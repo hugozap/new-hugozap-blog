@@ -324,7 +324,7 @@
     par(k) { return [-W * 0.03 + this.px * -k * U, this.py * -k * 0.5 * U]; },
     skyParams() { const [ox, oy] = this.par(6); return { mx: W * 0.115, my: H * 0.16, mr: Math.max(4, Math.min(W, H) * 0.028), ox: -ox - W * 0.03, oy: -oy }; },
     build() {
-      const R = mulberry(this.seed); const hz = H * 0.80; this.hz = hz; const WW = Math.ceil(W * 1.06);
+      const R = mulberry(this.seed); const hz = H * 0.55; this.hz = hz; const WW = Math.ceil(W * 1.06); // horizon in the middle band, where the vistas show it
       const mk = () => { const c = document.createElement('canvas'); c.width = WW; c.height = H; return [c, c.getContext('2d')]; };
       // 2D fallback sky (GL mode draws it in GLSL)
       { const [c, g] = mk(); const s = g.createLinearGradient(0, 0, 0, hz); s.addColorStop(0, '#05061A'); s.addColorStop(0.7, P.midnight); s.addColorStop(1, '#34336E');
@@ -354,25 +354,28 @@
         if (this.dome) { const [dx, dy] = this.dome, r = Math.max(3, R2(H * 0.016)); g.fillRect(dx - r, dy - r, r * 2 + 1, r); pdisc(dx, dy - r, r, null); g.fillStyle = '#0B0E2A'; }
         this.mesa = c; }
       { const [c, g] = mk(); // valley floor, rail track (the array's transporter rail), cable trench
-        const fy = R2(H * 0.86); this.floorY = fy;
+        const fy = R2(H * 0.63); this.floorY = fy;
         g.fillStyle = '#0B0E2A'; g.fillRect(0, fy, WW, H);
         g.fillStyle = '#22265A'; g.fillRect(0, fy, WW, 1); g.fillRect(0, fy + 3, WW, 1);
         g.fillStyle = '#161A42'; for (let x = 0; x < WW; x += 5) g.fillRect(x, fy + 1, 2, 2);
         this.floor = c; }
       { const [c, g] = mk(); // foreground: rocks and yucca stalks, only at the sides
-        g.fillStyle = '#05061A'; const base = R2(H * 0.95);
+        g.fillStyle = '#05061A'; const base = R2(H * 0.73);
         for (const side of [0, 1]) { let x = side ? WW * 0.78 : -10; const end = side ? WW + 10 : WW * 0.24;
           while (x < end) { const w = R2((14 + R() * 40) * U * 2), h = R2((4 + R() * 14) * U * 2);
             g.beginPath(); g.moveTo(x, H); g.lineTo(x + w * 0.2, base - h); g.lineTo(x + w * 0.7, base - h * 0.8); g.lineTo(x + w, H); g.fill(); x += w * 0.8; }
           for (let i = 0; i < 3; i++) { const yx = R2(side ? WW * (0.82 + R() * 0.14) : WW * (0.02 + R() * 0.16)), yh = R2(H * (0.05 + R() * 0.05));
             g.fillRect(yx, base - yh, 1, yh); for (let k = 0; k < 6; k++) { const ly = base - R2(yh * (0.55 + k * 0.07)); g.fillRect(yx - 2 - (k & 1), ly, 2, 1); g.fillRect(yx + 1, ly + 1, 2 + (k & 1), 1); } } }
-        g.fillRect(0, base, WW, H); this.fore = c; }
+        g.fillRect(0, base, WW, H);
+        for (let i = 0; i < 260; i++) { const y = base + 3 + Math.pow(R(), 1.6) * (H - base - 3); g.fillStyle = R() < 0.5 ? '#0B0E2A' : '#161A42'; g.fillRect(R2(R() * WW), R2(y), R2(2 + R() * 4 * (y - base) / H * 6), 1); } // scrub on the near ground
+        this.fore = c; }
       // the array: big dishes at the sides (they show around the reading panel), small ones far off in the middle
-      const D = [[0.045, 0.92, 0.105], [0.175, 0.875, 0.06], [0.27, 0.85, 0.035], [0.42, 0.835, 0.025], [0.58, 0.835, 0.025], [0.70, 0.85, 0.035], [0.79, 0.875, 0.058], [0.935, 0.925, 0.11]];
+      // [x, base, radius] as fractions of W/H: big dishes at the edges and one in the centre, the array between
+      const D = [[0.05, 0.725, 0.10], [0.16, 0.67, 0.055], [0.30, 0.64, 0.03], [0.40, 0.63, 0.022], [0.51, 0.67, 0.075], [0.62, 0.63, 0.022], [0.72, 0.642, 0.032], [0.84, 0.675, 0.055], [0.955, 0.725, 0.10]];
       this.dishes = D.map(([fx, fb, fr], i) => ({ x: R2(W * fx), base: R2(H * fb), R: Math.max(4, H * fr), k: 14 + fr * 220, a: (R() - 0.5) * 0.6, nod: 0, thr: 0, ph: R() * 6.28 }));
       const order = this.dishes.map((d, i) => i).sort((a, b) => Math.abs(this.dishes[b].x - W / 2) - Math.abs(this.dishes[a].x - W / 2)); // outer (visible) dishes lock first
       order.forEach((di, n) => { this.dishes[di].thr = (n + 0.5) / order.length * 0.97; });
-      this.bld = { x: R2(W * 0.105), y: R2(H * 0.86), w: Math.max(14, R2(W * 0.05)), h: Math.max(8, R2(H * 0.045)) };
+      this.bld = { x: R2(W * 0.225), y: R2(H * 0.635), w: Math.max(14, R2(W * 0.05)), h: Math.max(8, R2(H * 0.045)) };
       this.windows = []; for (let i = 0; i < 6; i++) this.windows.push({ th: (i + R() * 0.8) / 6.5, on: 0, wake: 0 });
       this.src = { x: W * 0.5, y: H * 0.2 }; this.rings = []; this.ringT = 0; this.pulses = []; this.pulseT = 0;
       this.meteor = { t: -1, next: 8 }; this.car = { x: -0.2, next: 12, on: false };

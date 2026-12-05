@@ -45,6 +45,18 @@ PAL16: `#05061A #0B0E2A #161A42 #22265A #34336E #5B5A9E #8A85C8 #C9C3F0 #F2EEFF 
 - **UI kit:** the game's instrument hardware. Bevelled buttons with amber indicator LEDs on the selection, a faceplate panel
   with screws, a title tab, a part label and a status LED.
 
+## Layout: vistas
+The array sits in the middle band of the scene (horizon at 55% of the height). Clear gaps keep it in view: one between the
+header and the panel (46vh on the home page, 30vh elsewhere) and one after the panel, so the valley is seen again at the end
+of a post, where the ring of light plays. With the CRT switch off the gaps collapse.
+
+## Sound (`js/sound.js`)
+Synthesized with WebAudio, one quiet bus through a lowpass and a compressor, in the game's key (A minor pentatonic).
+Hover on a link or button → soft tick. Click on a link → two-note blip (internal links leave ~110 ms later so it is heard).
+Switches → thunk. A section bulb lights while reading → bell, higher for each section. Post finished → arpeggio.
+404 → descending "signal lost". Browsers allow audio only after the first click or key on a page.
+The footer **SOUND** switch turns it off (localStorage `hz.sound`).
+
 ## Fallbacks
 - No WebGL → the low-res city is shown as a pixelated 2D canvas.
 - The footer **CRT switch** (saved in localStorage) or `?fx=0` turns off the city and the overlay; a static CSS sky remains.

@@ -19,9 +19,10 @@
       try { if (localStorage.getItem('hz.fx') === '0' || /[?&]fx=0/.test(location.search)) document.documentElement.classList.add('fx-off'); } catch (e) {}
     </script>
     <script src="{{ '/js/crt.js' | url }}" defer></script>
+    <script src="{{ '/js/sound.js' | url }}" defer></script>
     <script src="{{ '/js/site.js' | url }}" defer></script>
   </head>
-  <body{% if pageId %} data-page="{{ pageId }}"{% endif %}>
+  <body class="{{ templateClass }}"{% if pageId %} data-page="{{ pageId }}"{% endif %}>
     <a class="skip" href="#main">Skip to content</a>
     <div class="screen">
 
@@ -39,6 +40,9 @@
         </nav>
       </header>
 
+      {#- a clear window onto the valley: the array is the interesting part of the scene #}
+      <div class="vista" aria-hidden="true"></div>
+
       <main id="main" class="faceplate{% if templateClass %} {{ templateClass }}{% endif %}">
         <span class="faceplate-tab">{{ panelLabel or "Channel HZ" }}</span>
         <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span>
@@ -49,10 +53,13 @@
         <span class="part-label" aria-hidden="true">HZ-{{ collections.posts | length }} <span class="status-led"></span></span>
       </main>
 
+      <div class="vista vista-end" aria-hidden="true"></div>
+
       <footer class="footer">
         <a href="{{ metadata.feed.path | url }}">RSS</a>
         <span class="sep" aria-hidden="true">·</span>
         <button type="button" id="fx-switch" class="switch" role="switch" aria-checked="true" title="Turn the CRT effects and the animated city on or off"><span class="switch-led" aria-hidden="true"></span>CRT <span class="fx-state">ON</span></button>
+        <button type="button" id="sound-switch" class="switch" role="switch" aria-checked="false" hidden title="Turn the sound effects on or off"><span class="switch-led" aria-hidden="true"></span>Sound <span class="fx-state">OFF</span></button>
         <span class="sep" aria-hidden="true">·</span>
         <span>{{ metadata.author.name }}</span>
       </footer>

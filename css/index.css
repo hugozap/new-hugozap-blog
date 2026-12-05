@@ -41,6 +41,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html {
   background: var(--midnight);
@@ -141,7 +142,7 @@ h1, h2, h3, h4 {
 @keyframes led { 0%, 70% { opacity: 1; } 71%, 100% { opacity: .25; } }
 .logo:hover, .logo:focus-visible { color: var(--hot); }
 .tagline {
-  margin: 12px 0 24px;
+  margin: 12px 0 20px;
   font-size: 16px;
   line-height: 24px;
   color: var(--haze-2);
@@ -200,13 +201,21 @@ h1, h2, h3, h4 {
 @keyframes blink { 50% { opacity: .2; } }
 .btn:active, .nav a:active { transform: translate(2px, 2px); }
 
+/* ---------- Vistas: clear windows onto the valley ----------
+   The array (dishes, control room, the signal) sits in the middle band of the scene; these gaps keep it in view
+   when a page opens, and reveal it again after the panel, where the end-of-post ring of light plays. */
+.vista { flex: 0 0 auto; height: 30vh; min-height: 120px; pointer-events: none; }
+.tmpl-home .vista:not(.vista-end) { height: 46vh; }
+.vista-end { height: 52vh; }
+.fx-off .vista { height: 0; min-height: 0; }
+
 /* ---------- The faceplate: the reading panel ---------- */
 .faceplate {
   position: relative;
   flex: 1 0 auto;
   width: calc(100% - 40px);
   max-width: 880px;
-  margin: 36px auto 24px;
+  margin: 0 auto;
   padding: 14px;
   background: var(--panel);
   box-shadow:
@@ -500,7 +509,7 @@ a[href].tag:hover { color: var(--amber-2); text-shadow: none; }
   justify-content: center;
   align-items: center;
   gap: 12px;
-  padding: 8px 20px 48px;
+  padding: 8px 20px 28px;
   font-size: 16px;
   line-height: 16px;
   color: var(--haze);
@@ -525,7 +534,10 @@ a[href].tag:hover { color: var(--amber-2); text-shadow: none; }
   .masthead { padding-top: 32px; }
   .logo { font-size: 32px; line-height: 32px; gap: 12px; text-shadow: 4px 4px 0 var(--void); }
   .logo-led { width: 8px; height: 8px; }
-  .faceplate { width: calc(100% - 16px); padding: 8px; margin-top: 28px; }
+  .faceplate { width: calc(100% - 16px); padding: 8px; }
+  .vista { height: 16vh; min-height: 80px; }
+  .tmpl-home .vista:not(.vista-end) { height: 26vh; }
+  .vista-end { height: 36vh; }
   .faceplate-inner { padding: 30px 16px 56px; }
   h1 { font-size: 24px; line-height: 32px; text-shadow: 3px 3px 0 var(--void); }
   h2 { font-size: 16px; line-height: 24px; }
