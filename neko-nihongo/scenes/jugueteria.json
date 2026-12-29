@@ -17,6 +17,7 @@
     "audio": "jugueteria/ippai.mp3",
     "audioSlow": "jugueteria/ippai-slow.mp3"
   },
+  "requestCaption": {"act": 0.72, "finale": 0.72},
   "background": "jugueteria/master.webp",
   "plate": "jugueteria/plate.webp",
   "aspect": 1.7778,

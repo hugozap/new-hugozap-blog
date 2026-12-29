@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "start": 1.15,
+   "end": 2.76,
+   "romaji": "kore, nani?",
+   "es": "¿Qué es esto?"
+  },
+  {
+   "start": 3.55,
+   "end": 5.12,
+   "romaji": "taiko!",
+   "es": "¡Un tambor!"
+  },
+  {
+   "start": 6.49,
+   "end": 7.97,
+   "romaji": "hikōki!",
+   "es": "¡Un avión!"
+  },
+  {
+   "start": 8.89,
+   "end": 10.55,
+   "romaji": "kureyon!",
+   "es": "¡Crayones!"
+  },
+  {
+   "start": 11.03,
+   "end": 12.62,
+   "romaji": "fūsen!",
+   "es": "¡Un globo!"
+  },
+  {
+   "start": 12.63,
+   "end": 14.34,
+   "romaji": "arigatō!",
+   "es": "¡Gracias!"
+  }
+ ]
+}

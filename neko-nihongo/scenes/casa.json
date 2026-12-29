@@ -17,6 +17,8 @@
     "audio": "casa/nemui.mp3",
     "audioSlow": "casa/nemui-slow.mp3"
   },
+  "introCaption": { "x": 0.8 },
+  "requestCaption": {"act": "right"},
   "background": "casa/master.webp",
   "plate": "casa/plate.webp",
   "aspect": 1.7778,

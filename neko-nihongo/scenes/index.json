@@ -53,7 +53,20 @@
         "x": 0.39,
         "y": 0.74
       },
-      "mapIcon": "cards/aisu.webp"
+      "mapIcon": "cards/aisu.webp",
+      "story": {
+        "intro": {
+          "webm": "story/dulceria-intro.webm",
+          "mp4": "story/dulceria-intro.mp4",
+          "poster": "story/dulceria-intro-poster.jpg"
+        },
+        "outro": {
+          "webm": "story/dulceria-cierre.webm",
+          "mp4": "story/dulceria-cierre.mp4",
+          "poster": "story/dulceria-cierre-poster.jpg",
+          "subs": "story/dulceria-cierre.subs.json"
+        }
+      }
     },
     {
       "id": "jugueteria",
@@ -62,7 +75,20 @@
         "x": 0.56,
         "y": 0.74
       },
-      "mapIcon": "cards/robotto.webp"
+      "mapIcon": "cards/robotto.webp",
+      "story": {
+        "intro": {
+          "webm": "story/jugueteria-intro.webm",
+          "mp4": "story/jugueteria-intro.mp4",
+          "poster": "story/jugueteria-intro-poster.jpg"
+        },
+        "outro": {
+          "webm": "story/jugueteria-cierre.webm",
+          "mp4": "story/jugueteria-cierre.mp4",
+          "poster": "story/jugueteria-cierre-poster.jpg",
+          "subs": "story/jugueteria-cierre.subs.json"
+        }
+      }
     },
     {
       "id": "casa",
@@ -71,7 +97,20 @@
         "x": 0.8,
         "y": 0.7
       },
-      "mapIcon": "cards/tsuki.webp"
+      "mapIcon": "cards/tsuki.webp",
+      "story": {
+        "intro": {
+          "webm": "story/casa-intro.webm",
+          "mp4": "story/casa-intro.mp4",
+          "poster": "story/casa-intro-poster.jpg"
+        },
+        "outro": {
+          "webm": "story/casa-cierre.webm",
+          "mp4": "story/casa-cierre.mp4",
+          "poster": "story/casa-cierre-poster.jpg",
+          "subs": "story/casa-cierre.subs.json"
+        }
+      }
     }
   ],
   "common": {

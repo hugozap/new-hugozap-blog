@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "start": 1.85,
+   "end": 3.83,
+   "romaji": "miruku, chōdai…",
+   "es": "Leche, por favor…"
+  },
+  {
+   "start": 7.29,
+   "end": 9.28,
+   "romaji": "pajama! haburashi!",
+   "es": "¡Piyama! ¡Cepillo de dientes!"
+  },
+  {
+   "start": 9.28,
+   "end": 10.93,
+   "romaji": "mado! tsuki!",
+   "es": "¡La ventana! ¡La luna!"
+  },
+  {
+   "start": 10.93,
+   "end": 12.35,
+   "romaji": "hoshi!",
+   "es": "¡Una estrella!"
+  },
+  {
+   "start": 13.67,
+   "end": 14.97,
+   "romaji": "oyasumi.",
+   "es": "Buenas noches."
+  },
+  {
+   "start": 14.97,
+   "end": 16.76,
+   "romaji": "oyasumi, neko.",
+   "es": "Buenas noches, gata."
+  }
+ ]
+}

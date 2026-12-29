@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "start": 0.85,
+   "end": 2.52,
+   "romaji": "oishisō!",
+   "es": "¡Qué rico se ve!"
+  },
+  {
+   "start": 2.55,
+   "end": 4.79,
+   "romaji": "pan! dōnatsu!",
+   "es": "¡Pan! ¡Una dona!"
+  },
+  {
+   "start": 5.59,
+   "end": 7.85,
+   "romaji": "purin! dango!",
+   "es": "¡Flan! ¡Dango!"
+  },
+  {
+   "start": 7.94,
+   "end": 10.79,
+   "romaji": "purin, suki!",
+   "es": "¡Me gusta el flan!"
+  },
+  {
+   "start": 10.93,
+   "end": 12.23,
+   "romaji": "ame!",
+   "es": "¡Un caramelo!"
+  },
+  {
+   "start": 12.33,
+   "end": 14.04,
+   "romaji": "arigatō!",
+   "es": "¡Gracias!"
+  }
+ ]
+}

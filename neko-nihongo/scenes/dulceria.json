@@ -13,6 +13,8 @@
     "audio": "dulceria/oishiso.mp3",
     "audioSlow": "dulceria/oishiso-slow.mp3"
   },
+  "introCaption": { "x": 0.532, "stack": true },
+  "requestCaption": {"finale": 0.19},
   "background": "dulceria/master.webp",
   "plate": "dulceria/plate.webp",
   "aspect": 1.7778,
