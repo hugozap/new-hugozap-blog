@@ -1,0 +1,445 @@
+{
+  "id": "bosque",
+  "interaction": "tap-object",
+  "phrase": {
+    "kana": "どこ？",
+    "romaji": "doko?",
+    "es": "¿dónde?"
+  },
+  "introLine": {
+    "kana": "あれ？",
+    "romaji": "are?",
+    "es": "¿eh?",
+    "audio": "bosque/are.mp3",
+    "audioSlow": "bosque/are-slow.mp3"
+  },
+  "background": "bosque/master.webp",
+  "plate": "bosque/plate.webp",
+  "aspect": 1.7778,
+  "kitten": {
+    "hotspot": {
+      "x": 0.069,
+      "y": 0.481,
+      "w": 0.202,
+      "h": 0.398
+    },
+    "box": {
+      "x": 0.0406,
+      "y": 0.43,
+      "w": 0.2588,
+      "h": 0.46
+    },
+    "sprites": {
+      "idle": "kitten/idle.webp",
+      "blink": "kitten/blink.webp",
+      "listen": "kitten/listen.webp",
+      "happy": "kitten/happy.webp",
+      "oops": "kitten/oops.webp",
+      "search": "kitten/search.webp"
+    }
+  },
+  "introPose": "search",
+  "requestPose": "search",
+  "ambient": [
+    "common/sfx/bosque-1.mp3",
+    "common/sfx/bosque-2.mp3"
+  ],
+  "clips": {},
+  "words": [
+    {
+      "id": "inu",
+      "kana": "いぬ",
+      "romaji": "inu",
+      "es": "perro",
+      "card": "cards/inu.webp",
+      "hotspot": {
+        "x": 0.304,
+        "y": 0.676,
+        "w": 0.1,
+        "h": 0.216
+      },
+      "reactionStill": "bosque/reaction-inu.webp",
+      "reactionBox": {
+        "x": -0.1472,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "bosque/obj-inu.webp",
+        "box": {
+          "x": 0.3026,
+          "y": 0.6731,
+          "w": 0.1042,
+          "h": 0.2231
+        },
+        "peek": {
+          "dx": 0,
+          "dy": -0.07
+        }
+      },
+      "audio": {
+        "word": "bosque/inu.mp3",
+        "wordSlow": "bosque/inu-slow.mp3",
+        "request": "bosque/inu-doko.mp3",
+        "requestSlow": "bosque/inu-doko-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "usagi",
+      "kana": "うさぎ",
+      "romaji": "usagi",
+      "es": "conejo",
+      "card": "cards/usagi.webp",
+      "hotspot": {
+        "x": 0.314,
+        "y": 0.396,
+        "w": 0.091,
+        "h": 0.241
+      },
+      "reactionStill": "bosque/reaction-usagi.webp",
+      "reactionBox": {
+        "x": -0.1783,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "bosque/obj-usagi.webp",
+        "box": {
+          "x": 0.313,
+          "y": 0.3917,
+          "w": 0.0927,
+          "h": 0.25
+        },
+        "peek": {
+          "dx": 0,
+          "dy": -0.06
+        }
+      },
+      "audio": {
+        "word": "bosque/usagi.mp3",
+        "wordSlow": "bosque/usagi-slow.mp3",
+        "request": "bosque/usagi-doko.mp3",
+        "requestSlow": "bosque/usagi-doko-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "tori",
+      "kana": "とり",
+      "romaji": "tori",
+      "es": "pájaro",
+      "card": "cards/tori.webp",
+      "hotspot": {
+        "x": 0.472,
+        "y": 0.401,
+        "w": 0.095,
+        "h": 0.231
+      },
+      "reactionStill": "bosque/reaction-tori.webp",
+      "reactionBox": {
+        "x": -0.1783,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "bosque/obj-tori.webp",
+        "box": {
+          "x": 0.4714,
+          "y": 0.3991,
+          "w": 0.0969,
+          "h": 0.2352
+        },
+        "peek": {
+          "dx": 0,
+          "dy": -0.055
+        }
+      },
+      "audio": {
+        "word": "bosque/tori.mp3",
+        "wordSlow": "bosque/tori-slow.mp3",
+        "request": "bosque/tori-doko.mp3",
+        "requestSlow": "bosque/tori-doko-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "kuma",
+      "kana": "くま",
+      "romaji": "kuma",
+      "es": "oso",
+      "card": "cards/kuma.webp",
+      "hotspot": {
+        "x": 0.539,
+        "y": 0.655,
+        "w": 0.151,
+        "h": 0.243
+      },
+      "reactionStill": "bosque/reaction-kuma.webp",
+      "reactionBox": {
+        "x": -0.1429,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "bosque/obj-kuma.webp",
+        "box": {
+          "x": 0.538,
+          "y": 0.6509,
+          "w": 0.1573,
+          "h": 0.25
+        },
+        "peek": {
+          "dx": 0.035,
+          "dy": -0.015
+        }
+      },
+      "audio": {
+        "word": "bosque/kuma.mp3",
+        "wordSlow": "bosque/kuma-slow.mp3",
+        "request": "bosque/kuma-doko.mp3",
+        "requestSlow": "bosque/kuma-doko-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "ki",
+      "kana": "き",
+      "romaji": "ki",
+      "es": "árbol",
+      "card": "cards/ki.webp",
+      "hotspot": {
+        "x": 0.581,
+        "y": 0.146,
+        "w": 0.238,
+        "h": 0.488
+      },
+      "reactionStill": "bosque/reaction-ki.webp",
+      "reactionBox": {
+        "x": -0.0636,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "bosque/obj-ki.webp",
+        "box": {
+          "x": 0.562,
+          "y": 0.1148,
+          "w": 0.2755,
+          "h": 0.6056
+        }
+      },
+      "audio": {
+        "word": "bosque/ki.mp3",
+        "wordSlow": "bosque/ki-slow.mp3",
+        "request": "bosque/ki-doko.mp3",
+        "requestSlow": "bosque/ki-doko-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "hana",
+      "kana": "はな",
+      "romaji": "hana",
+      "es": "flor",
+      "card": "cards/hana.webp",
+      "hotspot": {
+        "x": 0.448,
+        "y": 0.665,
+        "w": 0.083,
+        "h": 0.226
+      },
+      "reactionStill": "bosque/reaction-hana.webp",
+      "reactionBox": {
+        "x": -0.0949,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "bosque/obj-hana.webp",
+        "box": {
+          "x": 0.4469,
+          "y": 0.662,
+          "w": 0.0854,
+          "h": 0.2361
+        },
+        "peek": {
+          "dx": 0,
+          "dy": -0.05
+        }
+      },
+      "audio": {
+        "word": "bosque/hana.mp3",
+        "wordSlow": "bosque/hana-slow.mp3",
+        "request": "bosque/hana-doko.mp3",
+        "requestSlow": "bosque/hana-doko-slow.mp3"
+      },
+      "nativeReviewed": false
+    }
+  ],
+  "reviewWords": [
+    {
+      "id": "sakana",
+      "hotspot": {
+        "x": 0.826,
+        "y": 0.557,
+        "w": 0.107,
+        "h": 0.171
+      },
+      "audio": {
+        "request": "bosque/sakana-doko.mp3",
+        "requestSlow": "bosque/sakana-doko-slow.mp3"
+      },
+      "layer": {
+        "box": {
+          "x": 0.823,
+          "y": 0.555,
+          "w": 0.1139,
+          "h": 0.19
+        }
+      }
+    },
+    {
+      "id": "mizu",
+      "hotspot": {
+        "x": 0.713,
+        "y": 0.646,
+        "w": 0.083,
+        "h": 0.203
+      },
+      "audio": {
+        "request": "bosque/mizu-doko.mp3",
+        "requestSlow": "bosque/mizu-doko-slow.mp3"
+      },
+      "layer": {
+        "box": {
+          "x": 0.7139,
+          "y": 0.642,
+          "w": 0.0822,
+          "h": 0.23
+        }
+      }
+    }
+  ],
+  "foreground": [
+    {
+      "image": "bosque/fg-arbusto.webp",
+      "box": {
+        "x": 0.3219,
+        "y": 0.7843,
+        "w": 0.0661,
+        "h": 0.1
+      }
+    },
+    {
+      "image": "bosque/fg-hierba-1.webp",
+      "box": {
+        "x": 0.3224,
+        "y": 0.525,
+        "w": 0.0443,
+        "h": 0.1
+      }
+    },
+    {
+      "image": "bosque/fg-hierba-2.webp",
+      "box": {
+        "x": 0.3578,
+        "y": 0.5398,
+        "w": 0.0396,
+        "h": 0.0898
+      }
+    },
+    {
+      "image": "bosque/fg-helechos.webp",
+      "box": {
+        "x": 0.4802,
+        "y": 0.475,
+        "w": 0.0792,
+        "h": 0.15
+      }
+    },
+    {
+      "image": "bosque/fg-roca.webp",
+      "box": {
+        "x": 0.5469,
+        "y": 0.7602,
+        "w": 0.1016,
+        "h": 0.1296
+      }
+    },
+    {
+      "image": "bosque/fg-hierba-3.webp",
+      "box": {
+        "x": 0.4552,
+        "y": 0.7898,
+        "w": 0.0396,
+        "h": 0.0898
+      }
+    },
+    {
+      "image": "bosque/fg-hierba-4.webp",
+      "box": {
+        "x": 0.4891,
+        "y": 0.8046,
+        "w": 0.0349,
+        "h": 0.0796
+      }
+    }
+  ],
+  "extraWords": [
+    {
+      "id": "kinoko",
+      "kana": "きのこ",
+      "romaji": "kinoko",
+      "es": "hongo",
+      "card": "cards/kinoko.webp",
+      "audio": {
+        "word": "bosque/extra-kinoko.mp3",
+        "wordSlow": "bosque/extra-kinoko-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "risu",
+      "kana": "りす",
+      "romaji": "risu",
+      "es": "ardilla",
+      "card": "cards/risu.webp",
+      "audio": {
+        "word": "bosque/extra-risu.mp3",
+        "wordSlow": "bosque/extra-risu-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "chocho",
+      "kana": "ちょうちょ",
+      "romaji": "chōcho",
+      "es": "mariposa",
+      "card": "cards/chocho.webp",
+      "audio": {
+        "word": "bosque/extra-chocho.mp3",
+        "wordSlow": "bosque/extra-chocho-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "donguri",
+      "kana": "どんぐり",
+      "romaji": "donguri",
+      "es": "bellota",
+      "card": "cards/donguri.webp",
+      "audio": {
+        "word": "bosque/extra-donguri.mp3",
+        "wordSlow": "bosque/extra-donguri-slow.mp3"
+      },
+      "nativeReviewed": false
+    }
+  ]
+}

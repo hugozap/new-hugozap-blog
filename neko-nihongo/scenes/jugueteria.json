@@ -1,0 +1,378 @@
+{
+  "id": "jugueteria",
+  "interaction": "choose-audio",
+  "phrase": {
+    "kana": "これ、なに？",
+    "romaji": "kore, nani?",
+    "es": "¿qué es esto?",
+    "template": {
+      "romaji": "{w}",
+      "kana": "{w}"
+    }
+  },
+  "introLine": {
+    "kana": "いっぱい！",
+    "romaji": "ippai!",
+    "es": "¡cuántos!",
+    "audio": "jugueteria/ippai.mp3",
+    "audioSlow": "jugueteria/ippai-slow.mp3"
+  },
+  "background": "jugueteria/master.webp",
+  "plate": "jugueteria/plate.webp",
+  "aspect": 1.7778,
+  "kitten": {
+    "hotspot": {
+      "x": 0.069,
+      "y": 0.481,
+      "w": 0.202,
+      "h": 0.398
+    },
+    "box": {
+      "x": 0.0406,
+      "y": 0.43,
+      "w": 0.2588,
+      "h": 0.46
+    },
+    "sprites": {
+      "idle": "kitten/idle.webp",
+      "blink": "kitten/blink.webp",
+      "listen": "kitten/listen.webp",
+      "happy": "kitten/happy.webp",
+      "oops": "kitten/oops.webp",
+      "point": "kitten/point.webp"
+    }
+  },
+  "introPose": "happy",
+  "requestPose": "point",
+  "ambient": [
+    "common/sfx/jugueteria-1.mp3",
+    "common/sfx/jugueteria-2.mp3"
+  ],
+  "clips": {},
+  "words": [
+    {
+      "id": "kuruma",
+      "kana": "くるま",
+      "romaji": "kuruma",
+      "es": "carro",
+      "card": "cards/kuruma.webp",
+      "hotspot": {
+        "x": 0.36,
+        "y": 0.771,
+        "w": 0.14,
+        "h": 0.148
+      },
+      "reactionStill": "jugueteria/reaction-kuruma.webp",
+      "reactionBox": {
+        "x": -0.0836,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "jugueteria/obj-kuruma.webp",
+        "box": {
+          "x": 0.3531,
+          "y": 0.7741,
+          "w": 0.1536,
+          "h": 0.1565
+        }
+      },
+      "audio": {
+        "word": "jugueteria/kuruma.mp3",
+        "wordSlow": "jugueteria/kuruma-slow.mp3",
+        "request": "jugueteria/kore-nani.mp3",
+        "requestSlow": "jugueteria/kore-nani-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "densha",
+      "kana": "でんしゃ",
+      "romaji": "densha",
+      "es": "tren",
+      "card": "cards/densha.webp",
+      "hotspot": {
+        "x": 0.624,
+        "y": 0.601,
+        "w": 0.142,
+        "h": 0.14
+      },
+      "reactionStill": "jugueteria/reaction-densha.webp",
+      "reactionBox": {
+        "x": -0.1167,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "jugueteria/obj-densha.webp",
+        "box": {
+          "x": 0.6172,
+          "y": 0.6037,
+          "w": 0.1547,
+          "h": 0.1565
+        }
+      },
+      "audio": {
+        "word": "jugueteria/densha.mp3",
+        "wordSlow": "jugueteria/densha-slow.mp3",
+        "request": "jugueteria/kore-nani.mp3",
+        "requestSlow": "jugueteria/kore-nani-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "ningyo",
+      "kana": "にんぎょう",
+      "romaji": "ningyō",
+      "es": "muñeca",
+      "card": "cards/ningyo.webp",
+      "hotspot": {
+        "x": 0.796,
+        "y": 0.151,
+        "w": 0.117,
+        "h": 0.198
+      },
+      "reactionStill": "jugueteria/reaction-ningyo.webp",
+      "reactionBox": {
+        "x": -0.1402,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "jugueteria/obj-ningyo.webp",
+        "box": {
+          "x": 0.7922,
+          "y": 0.1481,
+          "w": 0.125,
+          "h": 0.2231
+        }
+      },
+      "audio": {
+        "word": "jugueteria/ningyo.mp3",
+        "wordSlow": "jugueteria/ningyo-slow.mp3",
+        "request": "jugueteria/kore-nani.mp3",
+        "requestSlow": "jugueteria/kore-nani-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "robotto",
+      "kana": "ロボット",
+      "romaji": "robotto",
+      "es": "robot",
+      "card": "cards/robotto.webp",
+      "hotspot": {
+        "x": 0.103,
+        "y": 0.146,
+        "w": 0.089,
+        "h": 0.198
+      },
+      "reactionStill": "jugueteria/reaction-robotto.webp",
+      "reactionBox": {
+        "x": -0.1594,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "jugueteria/obj-robotto.webp",
+        "box": {
+          "x": 0.1026,
+          "y": 0.1435,
+          "w": 0.0901,
+          "h": 0.2231
+        }
+      },
+      "audio": {
+        "word": "jugueteria/robotto.mp3",
+        "wordSlow": "jugueteria/robotto-slow.mp3",
+        "request": "jugueteria/kore-nani.mp3",
+        "requestSlow": "jugueteria/kore-nani-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "hon",
+      "kana": "ほん",
+      "romaji": "hon",
+      "es": "libro",
+      "card": "cards/hon.webp",
+      "hotspot": {
+        "x": 0.812,
+        "y": 0.486,
+        "w": 0.095,
+        "h": 0.148
+      },
+      "reactionStill": "jugueteria/reaction-hon.webp",
+      "reactionBox": {
+        "x": -0.1589,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "jugueteria/obj-hon.webp",
+        "box": {
+          "x": 0.8109,
+          "y": 0.4889,
+          "w": 0.0974,
+          "h": 0.1565
+        }
+      },
+      "audio": {
+        "word": "jugueteria/hon.mp3",
+        "wordSlow": "jugueteria/hon-slow.mp3",
+        "request": "jugueteria/kore-nani.mp3",
+        "requestSlow": "jugueteria/kore-nani-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "tsumiki",
+      "kana": "つみき",
+      "romaji": "tsumiki",
+      "es": "bloques",
+      "card": "cards/tsumiki.webp",
+      "hotspot": {
+        "x": 0.314,
+        "y": 0.561,
+        "w": 0.081,
+        "h": 0.188
+      },
+      "reactionStill": "jugueteria/reaction-tsumiki.webp",
+      "reactionBox": {
+        "x": -0.0249,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "jugueteria/obj-tsumiki.webp",
+        "box": {
+          "x": 0.3151,
+          "y": 0.5593,
+          "w": 0.0792,
+          "h": 0.2093
+        }
+      },
+      "audio": {
+        "word": "jugueteria/tsumiki.mp3",
+        "wordSlow": "jugueteria/tsumiki-slow.mp3",
+        "request": "jugueteria/kore-nani.mp3",
+        "requestSlow": "jugueteria/kore-nani-slow.mp3"
+      },
+      "nativeReviewed": false
+    }
+  ],
+  "reviewWords": [
+    {
+      "id": "boru",
+      "hotspot": {
+        "x": 0.557,
+        "y": 0.749,
+        "w": 0.088,
+        "h": 0.161
+      },
+      "audio": {
+        "request": "jugueteria/kore-nani.mp3",
+        "requestSlow": "jugueteria/kore-nani-slow.mp3"
+      },
+      "layer": {
+        "box": {
+          "x": 0.554,
+          "y": 0.7465,
+          "w": 0.0921,
+          "h": 0.181
+        }
+      }
+    },
+    {
+      "id": "inu",
+      "hotspot": {
+        "x": 0.476,
+        "y": 0.531,
+        "w": 0.106,
+        "h": 0.205
+      },
+      "audio": {
+        "request": "jugueteria/kore-nani.mp3",
+        "requestSlow": "jugueteria/kore-nani-slow.mp3"
+      },
+      "layer": {
+        "box": {
+          "x": 0.4747,
+          "y": 0.5275,
+          "w": 0.1107,
+          "h": 0.237
+        }
+      }
+    }
+  ],
+  "choiceSlots": [
+    {
+      "x": 0.36,
+      "y": 0.14,
+      "w": 0.12,
+      "h": 0.2
+    },
+    {
+      "x": 0.52,
+      "y": 0.14,
+      "w": 0.12,
+      "h": 0.2
+    }
+  ],
+  "extraWords": [
+    {
+      "id": "hikoki",
+      "kana": "ひこうき",
+      "romaji": "hikōki",
+      "es": "avión",
+      "card": "cards/hikoki.webp",
+      "audio": {
+        "word": "jugueteria/extra-hikoki.mp3",
+        "wordSlow": "jugueteria/extra-hikoki-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "fusen",
+      "kana": "ふうせん",
+      "romaji": "fūsen",
+      "es": "globo",
+      "card": "cards/fusen.webp",
+      "audio": {
+        "word": "jugueteria/extra-fusen.mp3",
+        "wordSlow": "jugueteria/extra-fusen-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "taiko",
+      "kana": "たいこ",
+      "romaji": "taiko",
+      "es": "tambor",
+      "card": "cards/taiko.webp",
+      "audio": {
+        "word": "jugueteria/extra-taiko.mp3",
+        "wordSlow": "jugueteria/extra-taiko-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "kureyon",
+      "kana": "クレヨン",
+      "romaji": "kureyon",
+      "es": "crayón",
+      "card": "cards/kureyon.webp",
+      "audio": {
+        "word": "jugueteria/extra-kureyon.mp3",
+        "wordSlow": "jugueteria/extra-kureyon-slow.mp3"
+      },
+      "nativeReviewed": false
+    }
+  ]
+}

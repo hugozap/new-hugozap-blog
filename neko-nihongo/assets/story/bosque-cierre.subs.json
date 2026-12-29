@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "start": 1.15,
+   "end": 2.61,
+   "romaji": "chōcho!",
+   "es": "¡Una mariposa!"
+  },
+  {
+   "start": 4.49,
+   "end": 5.98,
+   "romaji": "risu!",
+   "es": "¡Una ardilla!"
+  },
+  {
+   "start": 7.79,
+   "end": 9.18,
+   "romaji": "risu, doko?",
+   "es": "¿Dónde está la ardilla?"
+  },
+  {
+   "start": 9.18,
+   "end": 10.5,
+   "romaji": "kinoko!",
+   "es": "¡El hongo!"
+  },
+  {
+   "start": 11.43,
+   "end": 12.73,
+   "romaji": "donguri!",
+   "es": "¡Una bellota!"
+  },
+  {
+   "start": 12.73,
+   "end": 14.31,
+   "romaji": "arigatō!",
+   "es": "¡Gracias!"
+  }
+ ]
+}

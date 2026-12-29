@@ -1,0 +1,321 @@
+{
+  "id": "playa",
+  "interaction": "tap-object",
+  "phrase": {
+    "kana": "ちょうだい",
+    "romaji": "chōdai",
+    "es": "dame"
+  },
+  "introLine": {
+    "kana": "おなかすいた！",
+    "romaji": "onaka suita",
+    "es": "tengo hambre",
+    "audio": "playa/onaka-suita.mp3",
+    "audioSlow": "playa/onaka-suita-slow.mp3"
+  },
+  "background": "playa/master.webp",
+  "plate": "playa/plate.webp",
+  "aspect": 1.7778,
+  "kitten": {
+    "hotspot": {
+      "x": 0.069,
+      "y": 0.481,
+      "w": 0.202,
+      "h": 0.398
+    },
+    "box": {
+      "x": 0.0406,
+      "y": 0.43,
+      "w": 0.2588,
+      "h": 0.46
+    },
+    "sprites": {
+      "idle": "kitten/idle.webp",
+      "blink": "kitten/blink.webp",
+      "listen": "kitten/listen.webp",
+      "happy": "kitten/happy.webp",
+      "oops": "kitten/oops.webp"
+    }
+  },
+  "clips": {
+    "intro": "playa/intro.mp4",
+    "idle": "playa/idle.mp4",
+    "success": "playa/success.mp4",
+    "error": "playa/error.mp4"
+  },
+  "words": [
+    {
+      "id": "sakana",
+      "kana": "さかな",
+      "romaji": "sakana",
+      "es": "pez",
+      "card": "cards/sakana.webp",
+      "hotspot": {
+        "x": 0.796,
+        "y": 0.327,
+        "w": 0.118,
+        "h": 0.188
+      },
+      "reaction": "playa/sakana.mp4",
+      "reactionStill": "playa/reaction-sakana.webp",
+      "audio": {
+        "word": "playa/sakana.mp3",
+        "wordSlow": "playa/sakana-slow.mp3",
+        "request": "playa/sakana-chodai.mp3",
+        "requestSlow": "playa/sakana-chodai-slow.mp3"
+      },
+      "nativeReviewed": false,
+      "layer": {
+        "image": "playa/obj-sakana.webp",
+        "box": {
+          "x": 0.7922,
+          "y": 0.325,
+          "w": 0.1255,
+          "h": 0.2093
+        }
+      },
+      "reactionBox": {
+        "x": -0.1336,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      }
+    },
+    {
+      "id": "kani",
+      "kana": "かに",
+      "romaji": "kani",
+      "es": "cangrejo",
+      "card": "cards/kani.webp",
+      "hotspot": {
+        "x": 0.499,
+        "y": 0.721,
+        "w": 0.112,
+        "h": 0.198
+      },
+      "reaction": "playa/kani.mp4",
+      "reactionStill": "playa/reaction-kani.webp",
+      "audio": {
+        "word": "playa/kani.mp3",
+        "wordSlow": "playa/kani-slow.mp3",
+        "request": "playa/kani-chodai.mp3",
+        "requestSlow": "playa/kani-chodai-slow.mp3"
+      },
+      "nativeReviewed": false,
+      "layer": {
+        "image": "playa/obj-kani.webp",
+        "box": {
+          "x": 0.4953,
+          "y": 0.7185,
+          "w": 0.1193,
+          "h": 0.2231
+        }
+      },
+      "reactionBox": {
+        "x": -0.1505,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      }
+    },
+    {
+      "id": "kai",
+      "kana": "かい",
+      "romaji": "kai",
+      "es": "concha",
+      "card": "cards/kai.webp",
+      "hotspot": {
+        "x": 0.415,
+        "y": 0.551,
+        "w": 0.109,
+        "h": 0.158
+      },
+      "reaction": "playa/kai.mp4",
+      "reactionStill": "playa/reaction-kai.webp",
+      "audio": {
+        "word": "playa/kai.mp3",
+        "wordSlow": "playa/kai-slow.mp3",
+        "request": "playa/kai-chodai.mp3",
+        "requestSlow": "playa/kai-chodai-slow.mp3"
+      },
+      "nativeReviewed": false,
+      "layer": {
+        "image": "playa/obj-kai.webp",
+        "box": {
+          "x": 0.4125,
+          "y": 0.5519,
+          "w": 0.1146,
+          "h": 0.1704
+        }
+      },
+      "reactionBox": {
+        "x": -0.1129,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      }
+    },
+    {
+      "id": "boru",
+      "kana": "ボール",
+      "romaji": "bōru",
+      "es": "pelota",
+      "card": "cards/boru.webp",
+      "hotspot": {
+        "x": 0.686,
+        "y": 0.671,
+        "w": 0.108,
+        "h": 0.198
+      },
+      "reaction": "playa/boru.mp4",
+      "reactionStill": "playa/reaction-boru.webp",
+      "audio": {
+        "word": "playa/boru.mp3",
+        "wordSlow": "playa/boru-slow.mp3",
+        "request": "playa/boru-chodai.mp3",
+        "requestSlow": "playa/boru-chodai-slow.mp3"
+      },
+      "nativeReviewed": false,
+      "layer": {
+        "image": "playa/obj-boru.webp",
+        "box": {
+          "x": 0.6828,
+          "y": 0.6685,
+          "w": 0.1135,
+          "h": 0.2231
+        }
+      },
+      "reactionBox": {
+        "x": -0.1515,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      }
+    },
+    {
+      "id": "suika",
+      "kana": "すいか",
+      "romaji": "suika",
+      "es": "sandía",
+      "card": "cards/suika.webp",
+      "hotspot": {
+        "x": 0.306,
+        "y": 0.711,
+        "w": 0.118,
+        "h": 0.208
+      },
+      "reaction": "playa/suika.mp4",
+      "reactionStill": "playa/reaction-suika.webp",
+      "audio": {
+        "word": "playa/suika.mp3",
+        "wordSlow": "playa/suika-slow.mp3",
+        "request": "playa/suika-chodai.mp3",
+        "requestSlow": "playa/suika-chodai-slow.mp3"
+      },
+      "nativeReviewed": false,
+      "layer": {
+        "image": "playa/obj-suika.webp",
+        "box": {
+          "x": 0.3021,
+          "y": 0.7074,
+          "w": 0.1255,
+          "h": 0.2361
+        }
+      },
+      "reactionBox": {
+        "x": -0.1611,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      }
+    },
+    {
+      "id": "mizu",
+      "kana": "みず",
+      "romaji": "mizu",
+      "es": "agua",
+      "card": "cards/mizu.webp",
+      "hotspot": {
+        "x": 0.577,
+        "y": 0.501,
+        "w": 0.085,
+        "h": 0.208
+      },
+      "reaction": "playa/mizu.mp4",
+      "reactionStill": "playa/reaction-mizu.webp",
+      "audio": {
+        "word": "playa/mizu.mp3",
+        "wordSlow": "playa/mizu-slow.mp3",
+        "request": "playa/mizu-chodai.mp3",
+        "requestSlow": "playa/mizu-chodai-slow.mp3"
+      },
+      "nativeReviewed": false,
+      "layer": {
+        "image": "playa/obj-mizu.webp",
+        "box": {
+          "x": 0.5776,
+          "y": 0.4972,
+          "w": 0.0844,
+          "h": 0.2361
+        }
+      },
+      "reactionBox": {
+        "x": -0.1783,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      }
+    }
+  ],
+  "reviewWords": [],
+  "extraWords": [
+    {
+      "id": "umi",
+      "kana": "うみ",
+      "romaji": "umi",
+      "es": "mar",
+      "card": "cards/umi.webp",
+      "audio": {
+        "word": "playa/extra-umi.mp3",
+        "wordSlow": "playa/extra-umi-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "fune",
+      "kana": "ふね",
+      "romaji": "fune",
+      "es": "barco",
+      "card": "cards/fune.webp",
+      "audio": {
+        "word": "playa/extra-fune.mp3",
+        "wordSlow": "playa/extra-fune-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "taiyo",
+      "kana": "たいよう",
+      "romaji": "taiyō",
+      "es": "sol",
+      "card": "cards/taiyo.webp",
+      "audio": {
+        "word": "playa/extra-taiyo.mp3",
+        "wordSlow": "playa/extra-taiyo-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "kamome",
+      "kana": "かもめ",
+      "romaji": "kamome",
+      "es": "gaviota",
+      "card": "cards/kamome.webp",
+      "audio": {
+        "word": "playa/extra-kamome.mp3",
+        "wordSlow": "playa/extra-kamome-slow.mp3"
+      },
+      "nativeReviewed": false
+    }
+  ]
+}

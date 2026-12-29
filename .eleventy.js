@@ -39,6 +39,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("css");
   eleventyConfig.addPassthroughCopy("js");
   eleventyConfig.addPassthroughCopy("fonts");
+  // App Neko Nihongo (build de Vite, repo hugozap/neko-nihongo): se copia tal cual
+  eleventyConfig.addPassthroughCopy("neko-nihongo");
 
   /* Markdown Overrides */
   let markdownLibrary = markdownIt({

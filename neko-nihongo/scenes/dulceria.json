@@ -1,0 +1,361 @@
+{
+  "id": "dulceria",
+  "interaction": "tap-object",
+  "phrase": {
+    "kana": "すき！",
+    "romaji": "suki!",
+    "es": "me gusta"
+  },
+  "introLine": {
+    "kana": "おいしそう！",
+    "romaji": "oishisō!",
+    "es": "¡qué rico se ve!",
+    "audio": "dulceria/oishiso.mp3",
+    "audioSlow": "dulceria/oishiso-slow.mp3"
+  },
+  "background": "dulceria/master.webp",
+  "plate": "dulceria/plate.webp",
+  "aspect": 1.7778,
+  "kitten": {
+    "hotspot": {
+      "x": 0.069,
+      "y": 0.481,
+      "w": 0.202,
+      "h": 0.398
+    },
+    "box": {
+      "x": 0.0406,
+      "y": 0.43,
+      "w": 0.2588,
+      "h": 0.46
+    },
+    "sprites": {
+      "idle": "kitten/idle.webp",
+      "blink": "kitten/blink.webp",
+      "listen": "kitten/listen.webp",
+      "happy": "kitten/happy.webp",
+      "oops": "kitten/oops.webp",
+      "love": "kitten/love.webp"
+    }
+  },
+  "introPose": "love",
+  "requestPose": "love",
+  "ambient": [
+    "common/sfx/dulceria-1.mp3",
+    "common/sfx/dulceria-2.mp3"
+  ],
+  "successFx": "hearts",
+  "clips": {},
+  "words": [
+    {
+      "id": "ame",
+      "kana": "あめ",
+      "romaji": "ame",
+      "es": "caramelo",
+      "card": "cards/ame.webp",
+      "hotspot": {
+        "x": 0.259,
+        "y": 0.103,
+        "w": 0.142,
+        "h": 0.153
+      },
+      "reactionStill": "dulceria/reaction-ame.webp",
+      "reactionBox": {
+        "x": -0.1131,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "dulceria/obj-ame.webp",
+        "box": {
+          "x": 0.2516,
+          "y": 0.1056,
+          "w": 0.1562,
+          "h": 0.1639
+        }
+      },
+      "audio": {
+        "word": "dulceria/ame.mp3",
+        "wordSlow": "dulceria/ame-slow.mp3",
+        "request": "dulceria/ame-suki.mp3",
+        "requestSlow": "dulceria/ame-suki-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "keki",
+      "kana": "ケーキ",
+      "romaji": "kēki",
+      "es": "pastel",
+      "card": "cards/keki.webp",
+      "hotspot": {
+        "x": 0.315,
+        "y": 0.581,
+        "w": 0.089,
+        "h": 0.158
+      },
+      "reactionStill": "dulceria/reaction-keki.webp",
+      "reactionBox": {
+        "x": -0.1361,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "dulceria/obj-keki.webp",
+        "box": {
+          "x": 0.3151,
+          "y": 0.5824,
+          "w": 0.0896,
+          "h": 0.1704
+        }
+      },
+      "audio": {
+        "word": "dulceria/keki.mp3",
+        "wordSlow": "dulceria/keki-slow.mp3",
+        "request": "dulceria/keki-suki.mp3",
+        "requestSlow": "dulceria/keki-suki-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "aisu",
+      "kana": "アイス",
+      "romaji": "aisu",
+      "es": "helado",
+      "card": "cards/aisu.webp",
+      "hotspot": {
+        "x": 0.459,
+        "y": 0.541,
+        "w": 0.081,
+        "h": 0.198
+      },
+      "reactionStill": "dulceria/reaction-aisu.webp",
+      "reactionBox": {
+        "x": -0.1718,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "dulceria/obj-aisu.webp",
+        "box": {
+          "x": 0.4594,
+          "y": 0.5389,
+          "w": 0.0807,
+          "h": 0.2231
+        }
+      },
+      "audio": {
+        "word": "dulceria/aisu.mp3",
+        "wordSlow": "dulceria/aisu-slow.mp3",
+        "request": "dulceria/aisu-suki.mp3",
+        "requestSlow": "dulceria/aisu-suki-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "choko",
+      "kana": "チョコ",
+      "romaji": "choko",
+      "es": "chocolate",
+      "card": "cards/choko.webp",
+      "hotspot": {
+        "x": 0.637,
+        "y": 0.099,
+        "w": 0.105,
+        "h": 0.158
+      },
+      "reactionStill": "dulceria/reaction-choko.webp",
+      "reactionBox": {
+        "x": -0.1783,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "dulceria/obj-choko.webp",
+        "box": {
+          "x": 0.6349,
+          "y": 0.1,
+          "w": 0.1094,
+          "h": 0.1704
+        }
+      },
+      "audio": {
+        "word": "dulceria/choko.mp3",
+        "wordSlow": "dulceria/choko-slow.mp3",
+        "request": "dulceria/choko-suki.mp3",
+        "requestSlow": "dulceria/choko-suki-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "kukki",
+      "kana": "クッキー",
+      "romaji": "kukkī",
+      "es": "galleta",
+      "card": "cards/kukki.webp",
+      "hotspot": {
+        "x": 0.157,
+        "y": 0.249,
+        "w": 0.086,
+        "h": 0.148
+      },
+      "reactionStill": "dulceria/reaction-kukki.webp",
+      "reactionBox": {
+        "x": -0.1586,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "dulceria/obj-kukki.webp",
+        "box": {
+          "x": 0.1568,
+          "y": 0.2519,
+          "w": 0.0865,
+          "h": 0.1565
+        }
+      },
+      "audio": {
+        "word": "dulceria/kukki.mp3",
+        "wordSlow": "dulceria/kukki-slow.mp3",
+        "request": "dulceria/kukki-suki.mp3",
+        "requestSlow": "dulceria/kukki-suki-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "ichigo",
+      "kana": "いちご",
+      "romaji": "ichigo",
+      "es": "fresa",
+      "card": "cards/ichigo.webp",
+      "hotspot": {
+        "x": 0.754,
+        "y": 0.234,
+        "w": 0.081,
+        "h": 0.163
+      },
+      "reactionStill": "dulceria/reaction-ichigo.webp",
+      "reactionBox": {
+        "x": -0.0616,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "dulceria/obj-ichigo.webp",
+        "box": {
+          "x": 0.7542,
+          "y": 0.2352,
+          "w": 0.0807,
+          "h": 0.1759
+        }
+      },
+      "audio": {
+        "word": "dulceria/ichigo.mp3",
+        "wordSlow": "dulceria/ichigo-slow.mp3",
+        "request": "dulceria/ichigo-suki.mp3",
+        "requestSlow": "dulceria/ichigo-suki-slow.mp3"
+      },
+      "nativeReviewed": false
+    }
+  ],
+  "reviewWords": [
+    {
+      "id": "suika",
+      "hotspot": {
+        "x": 0.838,
+        "y": 0.104,
+        "w": 0.085,
+        "h": 0.15
+      },
+      "audio": {
+        "request": "dulceria/suika-suki.mp3",
+        "requestSlow": "dulceria/suika-suki-slow.mp3"
+      },
+      "layer": {
+        "box": {
+          "x": 0.8348,
+          "y": 0.101,
+          "w": 0.0904,
+          "h": 0.17
+        }
+      }
+    },
+    {
+      "id": "usagi",
+      "hotspot": {
+        "x": 0.656,
+        "y": 0.55,
+        "w": 0.087,
+        "h": 0.2
+      },
+      "audio": {
+        "request": "dulceria/usagi-suki.mp3",
+        "requestSlow": "dulceria/usagi-suki-slow.mp3"
+      },
+      "layer": {
+        "box": {
+          "x": 0.6536,
+          "y": 0.5367,
+          "w": 0.0927,
+          "h": 0.25
+        }
+      }
+    }
+  ],
+  "extraWords": [
+    {
+      "id": "purin",
+      "kana": "プリン",
+      "romaji": "purin",
+      "es": "flan",
+      "card": "cards/purin.webp",
+      "audio": {
+        "word": "dulceria/extra-purin.mp3",
+        "wordSlow": "dulceria/extra-purin-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "donatsu",
+      "kana": "ドーナツ",
+      "romaji": "dōnatsu",
+      "es": "dona",
+      "card": "cards/donatsu.webp",
+      "audio": {
+        "word": "dulceria/extra-donatsu.mp3",
+        "wordSlow": "dulceria/extra-donatsu-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "dango",
+      "kana": "だんご",
+      "romaji": "dango",
+      "es": "dango",
+      "card": "cards/dango.webp",
+      "audio": {
+        "word": "dulceria/extra-dango.mp3",
+        "wordSlow": "dulceria/extra-dango-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "pan",
+      "kana": "パン",
+      "romaji": "pan",
+      "es": "pan",
+      "card": "cards/pan.webp",
+      "audio": {
+        "word": "dulceria/extra-pan.mp3",
+        "wordSlow": "dulceria/extra-pan-slow.mp3"
+      },
+      "nativeReviewed": false
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "assetsBase": "assets/",
+  "map": "map/map.webp",
+  "scenes": [
+    {
+      "id": "playa",
+      "file": "scenes/playa.json",
+      "mapIcon": "cards/boru.webp",
+      "mapSpot": {
+        "x": 0.11,
+        "y": 0.73
+      },
+      "story": {
+        "intro": {
+          "webm": "story/playa-intro.webm",
+          "mp4": "story/playa-intro.mp4",
+          "poster": "story/playa-intro-poster.jpg"
+        },
+        "outro": {
+          "webm": "story/playa-cierre.webm",
+          "mp4": "story/playa-cierre.mp4",
+          "poster": "story/playa-cierre-poster.jpg",
+          "subs": "story/playa-cierre.subs.json"
+        }
+      }
+    },
+    {
+      "id": "bosque",
+      "file": "scenes/bosque.json",
+      "mapSpot": {
+        "x": 0.25,
+        "y": 0.58
+      },
+      "mapIcon": "cards/ki.webp",
+      "story": {
+        "intro": {
+          "webm": "story/bosque-intro.webm",
+          "mp4": "story/bosque-intro.mp4",
+          "poster": "story/bosque-intro-poster.jpg"
+        },
+        "outro": {
+          "webm": "story/bosque-cierre.webm",
+          "mp4": "story/bosque-cierre.mp4",
+          "poster": "story/bosque-cierre-poster.jpg",
+          "subs": "story/bosque-cierre.subs.json"
+        }
+      }
+    },
+    {
+      "id": "dulceria",
+      "file": "scenes/dulceria.json",
+      "mapSpot": {
+        "x": 0.39,
+        "y": 0.74
+      },
+      "mapIcon": "cards/aisu.webp"
+    },
+    {
+      "id": "jugueteria",
+      "file": "scenes/jugueteria.json",
+      "mapSpot": {
+        "x": 0.56,
+        "y": 0.74
+      },
+      "mapIcon": "cards/robotto.webp"
+    },
+    {
+      "id": "casa",
+      "file": "scenes/casa.json",
+      "mapSpot": {
+        "x": 0.8,
+        "y": 0.7
+      },
+      "mapIcon": "cards/tsuki.webp"
+    }
+  ],
+  "common": {
+    "audio": {
+      "yatta": "common/yatta.mp3",
+      "moIkkai": "common/mo-ikkai.mp3",
+      "arigato": "common/arigato.mp3"
+    },
+    "sfx": {
+      "olas": [
+        "common/sfx/olas-1.mp3",
+        "common/sfx/olas-2.mp3"
+      ],
+      "brillo": [
+        "common/sfx/brillo-1.mp3",
+        "common/sfx/brillo-2.mp3"
+      ],
+      "pop": [
+        "common/sfx/pop-1.mp3"
+      ],
+      "error": [
+        "common/sfx/error-1.mp3",
+        "common/sfx/error-2.mp3"
+      ],
+      "fanfarria": [
+        "common/sfx/fanfarria-1.mp3",
+        "common/sfx/fanfarria-2.mp3"
+      ]
+    }
+  },
+  "mapKitten": "kitten/face.webp"
+}

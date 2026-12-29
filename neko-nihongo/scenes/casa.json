@@ -1,0 +1,387 @@
+{
+  "id": "casa",
+  "interaction": "tap-object",
+  "phrase": {
+    "kana": "おやすみ",
+    "romaji": "oyasumi",
+    "es": "buenas noches",
+    "template": {
+      "romaji": "oyasumi, {w}",
+      "kana": "おやすみ、{w}"
+    }
+  },
+  "introLine": {
+    "kana": "ねむい",
+    "romaji": "nemui",
+    "es": "tengo sueño",
+    "audio": "casa/nemui.mp3",
+    "audioSlow": "casa/nemui-slow.mp3"
+  },
+  "background": "casa/master.webp",
+  "plate": "casa/plate.webp",
+  "aspect": 1.7778,
+  "kitten": {
+    "hotspot": {
+      "x": 0.069,
+      "y": 0.481,
+      "w": 0.202,
+      "h": 0.398
+    },
+    "box": {
+      "x": 0.0406,
+      "y": 0.43,
+      "w": 0.2588,
+      "h": 0.46
+    },
+    "sprites": {
+      "idle": "kitten/idle.webp",
+      "blink": "kitten/blink.webp",
+      "listen": "kitten/listen.webp",
+      "happy": "kitten/happy.webp",
+      "oops": "kitten/oops.webp",
+      "sleepy": "kitten/sleepy.webp",
+      "sleep": "kitten/sleep.webp"
+    }
+  },
+  "introPose": "sleepy",
+  "requestPose": "sleepy",
+  "ambient": [
+    "common/sfx/casa-1.mp3",
+    "common/sfx/casa-2.mp3"
+  ],
+  "clips": {},
+  "words": [
+    {
+      "id": "neko",
+      "kana": "ねこ",
+      "romaji": "neko",
+      "es": "gato",
+      "card": "cards/neko.webp",
+      "hotspot": {
+        "x": 0.276,
+        "y": 0.5,
+        "w": 0.154,
+        "h": 0.395
+      },
+      "reactionStill": "casa/reaction-neko.webp",
+      "reactionBox": {
+        "x": -0.1553,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "casa/obj-neko.webp",
+        "box": {
+          "x": 0.2547,
+          "y": 0.4667,
+          "w": 0.2099,
+          "h": 0.5009
+        }
+      },
+      "audio": {
+        "word": "casa/neko.mp3",
+        "wordSlow": "casa/neko-slow.mp3",
+        "request": "casa/oyasumi-neko.mp3",
+        "requestSlow": "casa/oyasumi-neko-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "beddo",
+      "kana": "ベッド",
+      "romaji": "beddo",
+      "es": "cama",
+      "card": "cards/beddo.webp",
+      "hotspot": {
+        "x": 0.585,
+        "y": 0.715,
+        "w": 0.19,
+        "h": 0.205
+      },
+      "reactionStill": "casa/reaction-beddo.webp",
+      "reactionBox": {
+        "x": -0.1207,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "casa/obj-beddo.webp",
+        "box": {
+          "x": 0.5719,
+          "y": 0.5528,
+          "w": 0.2161,
+          "h": 0.4343
+        }
+      },
+      "audio": {
+        "word": "casa/beddo.mp3",
+        "wordSlow": "casa/beddo-slow.mp3",
+        "request": "casa/oyasumi-beddo.mp3",
+        "requestSlow": "casa/oyasumi-beddo-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "makura",
+      "kana": "まくら",
+      "romaji": "makura",
+      "es": "almohada",
+      "card": "cards/makura.webp",
+      "hotspot": {
+        "x": 0.655,
+        "y": 0.565,
+        "w": 0.12,
+        "h": 0.145
+      },
+      "reactionStill": "casa/reaction-makura.webp",
+      "reactionBox": {
+        "x": -0.1349,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "casa/obj-makura.webp",
+        "box": {
+          "x": 0.6542,
+          "y": 0.563,
+          "w": 0.1219,
+          "h": 0.1639
+        },
+        "hideWith": [
+          "beddo"
+        ]
+      },
+      "audio": {
+        "word": "casa/makura.mp3",
+        "wordSlow": "casa/makura-slow.mp3",
+        "request": "casa/oyasumi-makura.mp3",
+        "requestSlow": "casa/oyasumi-makura-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "tsuki",
+      "kana": "つき",
+      "romaji": "tsuki",
+      "es": "luna",
+      "card": "cards/tsuki.webp",
+      "hotspot": {
+        "x": 0.37,
+        "y": 0.16,
+        "w": 0.115,
+        "h": 0.175
+      },
+      "reactionStill": "casa/reaction-tsuki.webp",
+      "reactionBox": {
+        "x": -0.1581,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "casa/obj-tsuki.webp",
+        "box": {
+          "x": 0.3688,
+          "y": 0.1583,
+          "w": 0.1172,
+          "h": 0.1972
+        }
+      },
+      "audio": {
+        "word": "casa/tsuki.mp3",
+        "wordSlow": "casa/tsuki-slow.mp3",
+        "request": "casa/oyasumi-tsuki.mp3",
+        "requestSlow": "casa/oyasumi-tsuki-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "hoshi",
+      "kana": "ほし",
+      "romaji": "hoshi",
+      "es": "estrella",
+      "card": "cards/hoshi.webp",
+      "hotspot": {
+        "x": 0.515,
+        "y": 0.16,
+        "w": 0.115,
+        "h": 0.175
+      },
+      "reactionStill": "casa/reaction-hoshi.webp",
+      "reactionBox": {
+        "x": -0.1783,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "casa/obj-hoshi.webp",
+        "box": {
+          "x": 0.5141,
+          "y": 0.1583,
+          "w": 0.1172,
+          "h": 0.1898
+        }
+      },
+      "audio": {
+        "word": "casa/hoshi.mp3",
+        "wordSlow": "casa/hoshi-slow.mp3",
+        "request": "casa/oyasumi-hoshi.mp3",
+        "requestSlow": "casa/oyasumi-hoshi-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "denki",
+      "kana": "でんき",
+      "romaji": "denki",
+      "es": "luz",
+      "card": "cards/denki.webp",
+      "hotspot": {
+        "x": 0.436,
+        "y": 0.406,
+        "w": 0.086,
+        "h": 0.248
+      },
+      "reactionStill": "casa/reaction-denki.webp",
+      "reactionBox": {
+        "x": -0.1283,
+        "y": 0.2144,
+        "w": 0.647,
+        "h": 0.69
+      },
+      "layer": {
+        "image": "casa/obj-denki.webp",
+        "box": {
+          "x": 0.4302,
+          "y": 0.3991,
+          "w": 0.0927,
+          "h": 0.2889
+        }
+      },
+      "audio": {
+        "word": "casa/denki.mp3",
+        "wordSlow": "casa/denki-slow.mp3",
+        "request": "casa/oyasumi-denki.mp3",
+        "requestSlow": "casa/oyasumi-denki-slow.mp3"
+      },
+      "nativeReviewed": false
+    }
+  ],
+  "reviewWords": [
+    {
+      "id": "kuma",
+      "hotspot": {
+        "x": 0.793,
+        "y": 0.471,
+        "w": 0.114,
+        "h": 0.198
+      },
+      "audio": {
+        "request": "casa/oyasumi-kuma.mp3",
+        "requestSlow": "casa/oyasumi-kuma-slow.mp3"
+      },
+      "layer": {
+        "image": "casa/obj-kuma.webp",
+        "box": {
+          "x": 0.7896,
+          "y": 0.4685,
+          "w": 0.1208,
+          "h": 0.2231
+        }
+      }
+    },
+    {
+      "id": "hon",
+      "hotspot": {
+        "x": 0.526,
+        "y": 0.496,
+        "w": 0.091,
+        "h": 0.142
+      },
+      "audio": {
+        "request": "casa/oyasumi-hon.mp3",
+        "requestSlow": "casa/oyasumi-hon-slow.mp3"
+      },
+      "layer": {
+        "box": {
+          "x": 0.5253,
+          "y": 0.499,
+          "w": 0.0934,
+          "h": 0.15
+        }
+      }
+    }
+  ],
+  "ending": {
+    "sprite": "kitten/sleep.webp",
+    "box": {
+      "x": 0.59,
+      "y": 0.575,
+      "w": 0.138,
+      "h": 0.245
+    },
+    "dim": true,
+    "line": "casa/oyasumi.mp3",
+    "lit": [
+      "tsuki",
+      "hoshi"
+    ],
+    "off": [
+      "denki"
+    ]
+  },
+  "extraWords": [
+    {
+      "id": "pajama",
+      "kana": "パジャマ",
+      "romaji": "pajama",
+      "es": "piyama",
+      "card": "cards/pajama.webp",
+      "audio": {
+        "word": "casa/extra-pajama.mp3",
+        "wordSlow": "casa/extra-pajama-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "haburashi",
+      "kana": "はぶらし",
+      "romaji": "haburashi",
+      "es": "cepillo de dientes",
+      "card": "cards/haburashi.webp",
+      "audio": {
+        "word": "casa/extra-haburashi.mp3",
+        "wordSlow": "casa/extra-haburashi-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "miruku",
+      "kana": "ミルク",
+      "romaji": "miruku",
+      "es": "leche",
+      "card": "cards/miruku.webp",
+      "audio": {
+        "word": "casa/extra-miruku.mp3",
+        "wordSlow": "casa/extra-miruku-slow.mp3"
+      },
+      "nativeReviewed": false
+    },
+    {
+      "id": "mado",
+      "kana": "まど",
+      "romaji": "mado",
+      "es": "ventana",
+      "card": "cards/mado.webp",
+      "audio": {
+        "word": "casa/extra-mado.mp3",
+        "wordSlow": "casa/extra-mado-slow.mp3"
+      },
+      "nativeReviewed": false
+    }
+  ]
+}
