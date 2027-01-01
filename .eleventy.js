@@ -41,6 +41,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("fonts");
   // App Neko Nihongo (build de Vite, repo hugozap/neko-nihongo): se copia tal cual
   eleventyConfig.addPassthroughCopy("neko-nihongo");
+  // Juego I'm Humbled to Announce (build web de Godot): se copia tal cual. Lo actualiza tools/web.sh --publicar de su repo
+  eleventyConfig.addPassthroughCopy("humbled-to-announce");
 
   /* Markdown Overrides */
   let markdownLibrary = markdownIt({

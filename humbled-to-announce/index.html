@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I'm Humbled to Announce</title>
+<meta name="description" content="A corporate satire horror game. The only way out is to delete your account.">
+<meta property="og:title" content="I'm Humbled to Announce">
+<meta property="og:description" content="A corporate satire horror game. The only way out is to delete your account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hugozap.com/humbled-to-announce/">
+<meta property="og:image" content="https://hugozap.com/humbled-to-announce/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%237A3FF2'/%3E%3Crect x='14' y='12' width='8' height='40' fill='%23fff'/%3E%3Crect x='42' y='12' width='8' height='40' fill='%23fff'/%3E%3Crect x='14' y='28' width='36' height='8' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+// Sin la barra final, los archivos relativos se buscarían en la raíz del sitio.
+if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search);
+</script>
+<style>
+html, body { margin: 0; height: 100%; background: #08090a; color: #e6e4dc; overflow: hidden; font-family: system-ui, sans-serif; }
+#canvas { display: block; outline: none; }
+#cover { position: fixed; inset: 0; background: #08090a url(cover.jpg) center top / cover no-repeat; }
+#cover::before { content: ""; position: absolute; inset: 0; background: rgba(6, 7, 8, .72); }
+#box { position: relative; height: 100%; max-width: 42rem; margin: 0 auto; padding: 0 1.5rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.1rem; box-sizing: border-box; }
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; margin: 0; font-weight: 600; }
+p { margin: 0; line-height: 1.5; }
+.tag { color: #b596ff; font-size: 1.15rem; }
+.small { color: #a9a79f; font-size: .95rem; }
+button { font: inherit; font-size: 1.2rem; padding: .7rem 2.2rem; color: #fff; background: #7A3FF2; border: 0; cursor: pointer; }
+button:hover, button:focus-visible { background: #9264f7; }
+progress { width: 100%; height: 8px; accent-color: #7A3FF2; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Your browser does not support the canvas tag.</canvas>
+<div id="cover"><div id="box">
+  <h1>I'm Humbled to Announce</h1>
+  <p class="tag">The only way out is to delete your account.</p>
+  <p class="small" id="touch" hidden>This game needs a keyboard and a mouse. Please circle back from a computer.</p>
+  <button id="play">Load the game</button>
+  <progress id="bar" hidden></progress>
+  <p class="small" id="note">Corporate horror. Headphones recommended. Downloads about 27 MB.</p>
+  <noscript>This game needs JavaScript.</noscript>
+</div></div>
+<script src="game-1.1.5.js"></script>
+<script>
+const CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"game-1.1.5","experimentalVK":false,"fileSizes":{"game-1.1.5.pck":17580936,"game-1.1.5.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const $ = (id) => document.getElementById(id);
+
+// El motor viaja comprimido: CloudFront no comprime archivos de más de 10 MB.
+const plainFetch = window.fetch.bind(window);
+window.fetch = async (input, init) => {
+  const url = typeof input === 'string' ? input : input.url;
+  if (!/\.wasm$/.test(url)) return plainFetch(input, init);
+  const packed = await plainFetch(url + '.bin', init);
+  if (!packed.ok) return packed;
+  return new Response(packed.body.pipeThrough(new DecompressionStream('gzip')), { headers: { 'Content-Type': 'application/wasm' } });
+};
+
+function fail(error) {
+  console.error(error);
+  $('bar').hidden = true;
+  $('play').hidden = true;
+  $('note').textContent = 'The game could not start: ' + (error && error.message ? error.message : error);
+}
+
+if (matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches) {
+  $('touch').hidden = false;
+  $('play').textContent = 'Load it anyway';
+}
+
+// Cerrar la pestaña a mitad de partida pide confirmación.
+addEventListener('beforeunload', (event) => { if (document.pointerLockElement) event.preventDefault(); });
+
+$('play').addEventListener('click', () => {
+  const missing = Engine.getMissingFeatures({ threads: false });
+  if (!('DecompressionStream' in window)) missing.push('DecompressionStream: please update your browser');
+  if (missing.length) { fail(missing.join(', ')); return; }
+  $('play').hidden = true;
+  $('bar').hidden = false;
+  $('note').textContent = 'Onboarding you...';
+  new Engine(CONFIG).startGame({
+    onProgress: (now, total) => { if (now > 0 && total > 0) { $('bar').max = total; $('bar').value = now; } },
+  }).then(() => { $('cover').remove(); $('canvas').focus(); }, fail);
+});
+</script>
+</body>
+</html>
+
