@@ -20,7 +20,12 @@ if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname +
 @font-face { font-family: Plex; font-weight: 400; src: url(plex-400.woff2) format("woff2"); }
 @font-face { font-family: Plex; font-weight: 600; src: url(plex-600.woff2) format("woff2"); }
 html, body { margin: 0; height: 100%; background: #08090a; color: #e6e4dc; overflow: hidden; font-family: system-ui, sans-serif; }
-#canvas { display: block; outline: none; }
+#canvas { display: block; outline: none; touch-action: none; }
+body.touch { overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#rotate { display: none; position: fixed; inset: 0; z-index: 5; background: #020403; color: #a8f5c4; font: 400 1.15rem/1.5 Plex, ui-monospace, Menlo, Consolas, monospace; align-items: center; justify-content: center; flex-direction: column; gap: 1.6rem; text-align: center; padding: 2rem; }
+#rotate i { width: 3.2rem; height: 5.6rem; border: 3px solid #a8f5c4; border-radius: .6rem; animation: turn 2.4s ease-in-out infinite; }
+@keyframes turn { 0%, 25% { transform: none; } 60%, 100% { transform: rotate(90deg); } }
+@media (orientation: portrait) { body.touch.playing #rotate { display: flex; } }
 #cover { position: fixed; inset: 0; background: #020403; overflow: hidden; }
 /* La escena llena la ventana a 16:9; en ventanas angostas se acerca a la terminal. */
 #scene { --w: max(100vw, 177.78vh); position: absolute; width: var(--w); height: calc(var(--w) * .5625); left: calc((100vw - var(--w)) * .35); top: calc((100vh - var(--w) * .5625) / 2); }
@@ -48,7 +53,7 @@ progress { appearance: none; flex: 1; min-width: 0; height: 2.2cqh; border: 0; b
 progress::-webkit-progress-bar { background: rgba(140, 240, 180, .18); }
 progress::-webkit-progress-value { background: #a8f5c4; }
 progress::-moz-progress-bar { background: #a8f5c4; }
-@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cursor, #rotate i { animation: none; } }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -73,9 +78,10 @@ progress::-moz-progress-bar { background: #a8f5c4; }
     <div class="row foot"><span id="needs">Keyboard and mouse</span><span>27 MB download</span></div>
   </div></div>
 </div></div>
-<script src="game-1.1.6.js"></script>
+<div id="rotate"><i></i><p>This role requires flexibility.<br>Please rotate your phone.</p></div>
+<script src="game-1.2.5.js"></script>
 <script>
-const CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"game-1.1.6","experimentalVK":false,"fileSizes":{"game-1.1.6.pck":17555016,"game-1.1.6.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"game-1.2.5","experimentalVK":false,"fileSizes":{"game-1.2.5.pck":17588480,"game-1.2.5.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const $ = (id) => document.getElementById(id);
 
 // El motor viaja comprimido: CloudFront no comprime archivos de más de 10 MB.
@@ -95,11 +101,21 @@ function fail(error) {
   $('note').textContent = 'The game could not start: ' + (error && error.message ? error.message : error);
 }
 
-if (matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches) {
-  $('needs').textContent = 'Needs a keyboard and a mouse';
-  $('note').textContent = 'Please circle back from a computer.';
-  $('play').textContent = 'Load it anyway';
+// Controles táctiles si el dedo es el puntero principal. ?touch=1 o ?touch=0 lo fuerzan.
+const forced = new URLSearchParams(location.search).get('touch');
+const touch = forced ? forced === '1' : matchMedia('(pointer: coarse)').matches;
+if (touch) {
+  document.body.classList.add('touch');
+  $('needs').textContent = 'Touch controls';
 }
+
+// Pantalla completa y horizontal donde el navegador lo permite (en iPhone, no). Lo llama también el juego al seguir jugando.
+window.goFull = async () => {
+  try {
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+    await screen.orientation.lock('landscape');
+  } catch (error) { /* Se juega igual; en vertical se pide girar el teléfono. */ }
+};
 
 // Cada grupo de tubos falla por su cuenta. Nunca más de tres destellos por segundo, y quietos si se pide menos movimiento.
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -122,18 +138,20 @@ flicker($('near'), 2600, 0.9);
 flicker($('far'), 3800, 1);
 
 // Cerrar la pestaña a mitad de partida pide confirmación.
-addEventListener('beforeunload', (event) => { if (document.pointerLockElement) event.preventDefault(); });
+addEventListener('beforeunload', (event) => { if (document.pointerLockElement || document.body.matches('.touch.playing')) event.preventDefault(); });
 
 $('play').addEventListener('click', () => {
   const missing = Engine.getMissingFeatures({ threads: false });
   if (!('DecompressionStream' in window)) missing.push('DecompressionStream: please update your browser');
   if (missing.length) { fail(missing.join(', ')); return; }
+  if (touch) goFull();
   $('play').hidden = true;
   $('bar').hidden = false;
   $('note').textContent = 'Onboarding you...';
   new Engine(CONFIG).startGame({
+    args: touch ? ['--', '--touch'] : [],
     onProgress: (now, total) => { if (now > 0 && total > 0) { $('bar').max = total; $('bar').value = now; } },
-  }).then(() => { $('cover').remove(); $('canvas').focus(); }, fail);
+  }).then(() => { $('cover').remove(); document.body.classList.add('playing'); $('canvas').focus(); }, fail);
 });
 </script>
 </body>
